@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paraetonium Hub | واحة سيوة وتوثيق التراث الرقمي</title>
+  <style>
+    :root {
+      --bg-dark: #0b1325;
+      --light-blue: #38bdf8;
+      --gold: #f59e0b;
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(11, 19, 37, 0.95);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .nav-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--light-blue);
+    }
+
+    .brand-text h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--light-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links li a:hover, .nav-links li a.active {
+      color: var(--text-white);
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: radial-gradient(circle at center, #172a4d 0%, #0b1325 70%);
+    }
+
+    .hero-logo {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      box-shadow: 0 0 45px rgba(56, 189, 248, 0.4);
+      margin-bottom: 2rem;
+      object-fit: cover;
+      border: 3px solid rgba(56, 189, 248, 0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .hero-logo:hover {
+      transform: scale(1.03);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.4rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 1.35rem;
+      color: var(--light-blue);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      max-width: 700px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    #sandCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    #siwa {
+      min-height: 100vh;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 3rem 6% 5rem !important;
+      background: url('tomb-bg.jpg') center center / cover no-repeat fixed !important;
+      position: relative;
+      z-index: 1;
+    }
+
+    #siwa::before {
+      display: none !important;
+    }
+
+    .section-title {
+      width: 100%;
+      text-align: center;
+      font-size: 2.1rem;
+      color: #ffffff;
+      margin: 0 auto 0.5rem auto;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .sub-heading-en {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      display: block;
+      max-width: 760px !important;
+      width: 100%;
+      margin: 0 auto 1.5rem auto;
+      text-align: left;
+    }
+
+    .hero-tomb-container {
+      max-width: 1050px !important;
+      width: 100% !important;
+      margin: 0 auto 3rem auto !important;
+      display: grid !important;
+      grid-template-columns: 1.6fr 1fr !important;
+      gap: 2.5rem !important;
+      align-items: center !important;
+      direction: ltr !important;
+    }
+
+    .matterport-frame-wrapper {
+      position: relative;
+      width: 100% !important;
+      height: 350px !important;
+      border-radius: 16px;
+      border: 2.5px solid #e5a93c;
+      box-shadow: 0 0 25px rgba(229, 169, 60, 0.45);
+      background: #000;
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    .matterport-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .badge-top-tomb {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(11, 19, 37, 0.9);
+      border: 1.5px solid rgba(229, 169, 60, 0.8);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .tomb-details {
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.1rem;
+      transform: translateX(-35px) !important;
+    }
+
+    .tomb-details h3 {
+      font-size: 2.1rem;
+      color: #ffffff;
+      font-weight: 800;
+      margin: 0;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tomb-pill {
+      border: 1.8px solid #e5a93c;
+      color: #ffffff;
+      background: rgba(3, 6, 12, 0.7);
+      padding: 0.35rem 1.2rem;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(229, 169, 60, 0.25);
+    }
+
+    .tomb-desc-text {
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin: 0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .btn-start-tour {
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 50%, #c98e28 100%) !important;
+      color: #0b0f19 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      padding: 0.65rem 2.6rem !important;
+      border-radius: 9px !important;
+      border: 1px solid #ffe8a3 !important;
+      text-decoration: none !important;
+      display: inline-block !important;
+      text-align: center !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+      letter-spacing: 0.2px !important;
+      transition: all 0.2s ease !important;
+      cursor: pointer !important;
+    }
+
+    .btn-start-tour:hover {
+      background: linear-gradient(180deg, #fff0aa 0%, #f0c366 50%, #db9d32 100%) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(229, 179, 82, 0.4) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    .archive-section-wrapper {
+      max-width: 1050px;
+      width: 100%;
+      margin: 3.5rem auto 1rem auto;
+      direction: rtl;
+    }
+
+    .archive-heading-en {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      text-align: left;
+      direction: ltr;
+      margin: 0 0 1.2rem 0;
+      letter-spacing: 0.5px;
+    }
+
+    .tombs-archive-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 1.2rem !important;
+      width: 100% !important;
+    }
+
+    .tomb-archive-card {
+      position: relative;
+      height: 220px;
+      border-radius: 40px 40px 14px 14px;
+      border: 2px solid #e5a93c;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(229, 169, 60, 0.3), 0 10px 25px rgba(0, 0, 0, 0.8);
+      background-color: #0b101d;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 1.2rem 0.8rem;
+      box-sizing: border-box;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .tomb-archive-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(229, 169, 60, 0.55), 0 15px 30px rgba(0, 0, 0, 0.9);
+      border-color: #f7ce72;
+    }
+
+    .tomb-archive-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(5, 9, 20, 0.85) 100%);
+      z-index: 1;
+    }
+
+    .tomb-archive-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .tomb-archive-card h4 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem 0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .tomb-archive-card .era-badge {
+      display: inline-block;
+      border: 1.2px solid #e5a93c;
+      color: #ffffff;
+      background: rgba(11, 16, 29, 0.75);
+      padding: 0.15rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .btn-archive-explore {
+      background: linear-gradient(180deg, #ecd189 0%, #dbb568 48%, #cda153 100%);
+      color: #1a1610;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.4rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .btn-archive-explore:hover {
+      background: linear-gradient(180deg, #f5df9e 0%, #e2bf75 48%, #d8ad5e 100%);
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 950px) {
+      #siwa { padding: 4rem 4% 6rem; }
+      .hero-tomb-container { grid-template-columns: 1fr; direction: rtl; }
+      .tombs-archive-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+    @media (max-width: 500px) {
+      .tombs-archive-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* شاشة عاصفة الرمال */
+    .sand-storm-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999999;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s;
+      background: radial-gradient(circle at 50% 50%, rgba(229, 169, 60, 0.95) 0%, rgba(160, 95, 15, 0.98) 60%, #03060d 100%);
+      backdrop-filter: blur(14px);
+    }
+
+    .sand-storm-screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    .sand-cloud {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 40% 40%, rgba(255, 240, 190, 0.4) 0%, transparent 70%);
+      animation: sandGust 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes sandGust {
+      0% { transform: scale(0.9) rotate(-1deg); }
+      100% { transform: scale(1.15) rotate(1deg); }
+    }
+
+    /* شاشة عرض المقبرة المستقلة */
+    .tomb-fullscreen-view {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 10000;
+      background: linear-gradient(rgba(3, 6, 13, 0.78), rgba(3, 6, 13, 0.88)), url('si-amun-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      direction: rtl;
+    }
+
+    .tomb-view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      background: rgba(11, 19, 37, 0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(229, 169, 60, 0.4);
+    }
+
+    .btn-archive-back {
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 100%);
+      color: #0b0f19;
+      font-weight: 700;
+      border: 1px solid #ffe8a3;
+      padding: 0.5rem 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-archive-back:hover {
+      transform: translateY(-2px);
+    }
+
+    .tomb-view-body {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .tomb-hero-box {
+      background: rgba(13, 23, 42, 0.65);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      border-radius: 14px;
+      padding: 2.2rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .tomb-gold-badge {
+      display: inline-block;
+      color: #e5a93c;
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="nav-brand">
+      <img src="logo.jpg" alt="Logo">
+      <div class="brand-text">
+        <h1>Paraetonium Hub</h1>
+        <p>Digital Heritage Center</p>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#" class="active">الرئيسية</a></li>
+      <li><a href="#siwa" onclick="startSand(event)">سيوة</a></li>
+      <li><a href="#">التراث السيوي</a></li>
+      <li><a href="#">المتجر الإلكتروني</a></li>
+    </ul>
+  </header>
+
+  <main class="hero">
+    <img src="logo.jpg" alt="Paraetonium Hub" class="hero-logo">
+    <span class="hero-badge">جامعة مطروح • كلية السياحة والفنادق</span>
+    <h2 class="hero-title">Paraetonium Hub</h2>
+    <p class="hero-subtitle">المركز البحثي لتوثيق التراث رقمياً</p>
+    <p class="hero-desc">
+      منصة رقمية رائدة متخصصة في توثيق وحفظ التراث الثقافي المادي واللامادي لمحافظة مطروح وواحة سيوة باستخدام أحدث تقنيات النمذجة ثلاثية الأبعاد والواقع المعزز.
+    </p>
+  </main>
+
+  <canvas id="sandCanvas"></canvas>
+
+  <section id="siwa">
+    <h2 class="section-title">استكشف معالم سيوة التاريخية </h2>
+    <span class="sub-heading-en">The Featured 3D Hero Tomb</span>
+
+    <div class="hero-tomb-container">
+      <div class="matterport-frame-wrapper">
+        <span class="badge-top-tomb">مقبرة نبر با تحوت (3D)</span>
+        <iframe 
+          width="100%" 
+          height="100%" 
+          src="https://my.matterport.com/show/?m=RG62ebstYxo&play=1" 
+          frameborder="0" 
+          allowfullscreen 
+          allow="autoplay; fullscreen; web-share; xr-spatial-tracking;">
+        </iframe>
+      </div>
+
+      <div class="tomb-details">
+        <h3>مقبرة نبر با تحوت</h3>
+        <div class="badges-row">
+          <span class="tomb-pill">عصر بطلمي</span>
+          <span class="tomb-pill">الأسرة 26</span>
+        </div>
+        <p class="tomb-desc-text">
+          تعتبر من أهم وأجمل مقابر جبل الموتى بسيوة؛ وتتميز بدمج فريد وعالي الدقة بين الفن المصري القديم والفن الإغريقي، تعكس جدرانها الملونة مكانة صاحب المقبرة وطقوس التعبد للآلهة.
+        </p>
+
+        <a href="tomb-tour.html" class="btn-start-tour" onclick="sandTransitionToTomb(event, this.href)">ابدأ التجول الافتراضي 3D</a>
+      </div>
+    </div>
+
+    <div class="archive-section-wrapper">
+      <div class="archive-heading-en">The Four Interactive Tombs Archive</div>
+      <div class="tombs-archive-grid">
+        <div class="tomb-archive-card" style="background-image: url('siamun.png');">
+          <h4>مقبرة سي آمون</h4>
+          <span class="era-badge">الأسرة 26</span>
+          <a href="si-amun.html" class="btn-archive-explore">استكشف التاريخ</a>
+        </div>
+        <div class="tomb-archive-card" style="background-image: url('neperpathot.JPEG');">
+          <h4>مقبرة نبر با تحوت</h4>
+          <span class="era-badge">العصر المتأخر</span>
+          <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
+        </div>
+        <div class="tomb-archive-card" style="background-image: url('mesu-isis.JPEG');">
+          <h4>مقبرة ميسو إيزيس</h4>
+          <span class="era-badge">العصر الروماني</span>
+          <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
+        </div>
+        <div class="tomb-archive-card" style="background-image: url('crocodile.JPEG ');">
+          <h4>مقبرة التمساح</h4>
+          <span class="era-badge">الأسرة 26</span>
+          <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- صف المعالم التراثية بالصور -->
+    <div style="max-width: 1050px; width: 100%; margin: 3rem auto 2rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; direction: rtl;">
+      <!-- 1. معبد آمون (الوحي بأغورمي) -->
+      <div class="tomb-archive-card" style="width: 240px; background-image: url('amun.JPEG');">
+        <h4>معبد آمون</h4>
+        <span class="era-badge">معبد الوحي والتنبؤات</span>
+        <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
+      </div>
+
+      <!-- 2. معبد أم عبيدة -->
+      <div class="tomb-archive-card" style="width: 240px; background-image: url('umm-ubayda.JPEG');">
+        <h4>معبد أم عبيدة</h4>
+        <span class="era-badge">المعبد الثاني لآمون</span>
+        <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
+      </div>
+
+      <!-- 3. قلعة شالي -->
+      <div class="tomb-archive-card" style="width: 240px; background-image: url('shali.JPG');">
+        <h4>قلعة شالي</h4>
+        <span class="era-badge">المدينة القديمة</span>
+        <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const canvas = document.getElementById('sandCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+
+    const colors = [
+      'rgba(245, 158, 11, ',
+      'rgba(217, 119, 6, ',
+      'rgba(180, 83, 9, ',
+      'rgba(252, 211, 77, ',
+      'rgba(146, 64, 14, '
+    ];
+
+    function startSand(e) {
+      if (e) e.preventDefault();
+      resize();
+      
+      canvas.style.opacity = '1';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let particles = [];
+      const totalParticles = 1200;
+
+      for (let i = 0; i < totalParticles; i++) {
+        let size = Math.random() * 3 + 0.8;
+        particles.push({
+          x: Math.random() * -canvas.width * 0.6,
+          y: Math.random() * canvas.height,
+          speedX: Math.random() * 32 + 20,
+          speedY: (Math.random() - 0.5) * 6,
+          size: size,
+          length: size * (Math.random() * 3.5 + 2),
+          colorPrefix: colors[Math.floor(Math.random() * colors.length)],
+          alpha: Math.random() * 0.75 + 0.25
+        });
+      }
+
+      let start = null;
+      let moved = false;
+      const duration = 1400;
+
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        let progress = timestamp - start;
+
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          ctx.fillStyle = p.colorPrefix + p.alpha + ')';
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.length, p.size, 0.08, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (progress > 380 && !moved) {
+          moved = true;
+          document.getElementById('siwa').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        if (progress > duration - 350) {
+          canvas.style.opacity = '0';
+        }
+
+        if (progress < duration) {
+          requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function sandTransitionToTomb(e, targetUrl) {
+      if (e) e.preventDefault();
+      resize();
+
+      canvas.style.transition = 'none';
+      canvas.style.opacity = '1';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let particles = [];
+      const totalParticles = 1300;
+
+      for (let i = 0; i < totalParticles; i++) {
+        let size = Math.random() * 3.5 + 1;
+        particles.push({
+          x: Math.random() * -canvas.width * 0.6,
+          y: Math.random() * canvas.height,
+          speedX: Math.random() * 35 + 25,
+          speedY: (Math.random() - 0.5) * 5,
+          size: size,
+          length: size * 4,
+          colorPrefix: colors[Math.floor(Math.random() * colors.length)],
+          alpha: Math.random() * 0.8 + 0.2
+        });
+      }
+
+      let start = null;
+      let redirected = false;
+      const stormDuration = 700;
+
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        let progress = timestamp - start;
+
+        let bgAlpha = Math.min(progress / 500, 1) * 0.25;
+        ctx.fillStyle = `rgba(202, 111, 8, ${bgAlpha})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          ctx.fillStyle = p.colorPrefix + p.alpha + ')';
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.length, p.size, 0.08, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (progress > 450 && !redirected) {
+          document.body.style.transition = 'opacity 0.25s ease-out';
+          document.body.style.opacity = '0';
+        }
+
+        if (progress > 650 && !redirected) {
+          redirected = true;
+          window.location.href = targetUrl;
+          return;
+        }
+
+        if (progress < stormDuration) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    const navLinks = document.querySelectorAll('.nav-links a, .nav-item, nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        navLinks.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section, header');
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (window.pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    function openSiAmunWithSand() {
+      const overlay = document.getElementById('sandStormOverlay');
+      const siAmunView = document.getElementById('siAmunView');
+
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        siAmunView.style.display = 'block';
+        window.scrollTo(0, 0);
+
+        setTimeout(() => {
+          overlay.classList.remove('active');
+        }, 250);
+      }, 350);
+    }
+
+    function switchBackToArchive() {
+      const overlay = document.getElementById('sandStormOverlay');
+      const siAmunView = document.getElementById('siAmunView');
+
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        siAmunView.style.display = 'none';
+
+        setTimeout(() => {
+          overlay.classList.remove('active');
+        }, 250);
+      }, 350);
+    }
+  </script>
+
+  <!-- طبقة عاصفة الرمال الذهبية -->
+  <div id="sandStormOverlay" class="sand-storm-screen">
+    <div class="sand-cloud"></div>
+  </div>
+
+  <!-- صفحة مقبرة سي آمون (مخفية بشكل افتراضي) -->
+  <div id="siAmunView" class="tomb-fullscreen-view" style="display: none;">
+    <header class="tomb-view-header">
+      <button class="btn-archive-back" onclick="switchBackToArchive()">
+        ← العودة لأرشيف سيوة
+      </button>
+      <h2>مقبرة سي آمون</h2>
+    </header>
+
+    <div class="tomb-view-body">
+      <div class="tomb-hero-box">
+        <span class="tomb-gold-badge">جبل الموتى — الأسرة 26</span>
+        <h1>تفاصيل مقبرة سي آمون</h1>
+        <p>
+          تعتبر من أغنى مقابر جبل الموتى بنقوشها المتنوعة التي تدمج التقاليد الجنائزية المصرية القديمة مع الملامح الفنية الإغريقية والهلنستية.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

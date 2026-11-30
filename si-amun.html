@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقبرة سي آمون | التوثيق الرقمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(3, 6, 13, 0.10), rgba(3, 6, 13, 0.10)), 
+                  url('si-amun-bg.jpg') no-repeat center center fixed;
+      background: url('si-amun-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #f7dfa5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* شريط التنقل العلوي */
+    .tomb-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      background: rgba(11, 19, 37, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(229, 169, 60, 0.4);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .tomb-navbar h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(229, 169, 60, 0.4);
+    }
+
+    .btn-back {
+      text-decoration: none;
+      color: #0b0f19;
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 50%, #c98e28 100%);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.5rem 1.4rem;
+      border-radius: 8px;
+      border: 1px solid #ffe8a3;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(229, 169, 60, 0.7);
+    }
+
+    /* الحاوية الرئيسية */
+    .content-container {
+      width: 100%;
+      max-width: 1450px;
+      margin: 2rem auto 2.5rem;
+      padding: 0 3%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    /* البانل العام مع التدرج الزجاجي الفاخر */
+    .side-panel {
+      padding: 2.2rem 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+    }
+
+    .text-side {
+      background: radial-gradient(circle at right center, rgba(3, 6, 13, 0.85) 0%, rgba(3, 6, 13, 0.5) 75%, transparent 100%);
+      text-align: right;
+    }
+
+    .mural-side {
+      background: radial-gradient(circle at left center, rgba(3, 6, 13, 0.85) 0%, rgba(3, 6, 13, 0.5) 75%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .tomb-badge-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 19, 37, 0.6);
+      border: 1px solid rgba(229, 169, 60, 0.4);
+      padding: 5px 16px;
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .gold-pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #e5a93c;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #e5a93c;
+    }
+
+    .tomb-badge {
+      color: #f6d27e;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tomb-title-clean {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffe8a3 0%, #e5a93c 60%, #b8821d 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.9));
+      letter-spacing: 0.5px;
+    }
+
+    .tomb-desc-clean {
+      line-height: 1.95;
+      color: #f7dfa5;
+      font-size: 1.05rem;
+      text-align: justify;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 1), 0 0 20px rgba(0, 0, 0, 0.9);
+    }
+
+    .tomb-desc-clean strong {
+      color: #fff;
+    }
+
+    .facts-list-clean {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-top: 1px solid rgba(229, 169, 60, 0.3);
+      padding-top: 1.4rem;
+    }
+
+    .fact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-tag {
+      color: #ffc95c;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .fact-text {
+      color: #edd59a;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    /* إطار الصورة والتفاعل */
+    .mural-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: transparent;
+      border: 1px solid rgba(229, 169, 60, 0.2);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .mural-frame-img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gold-wire-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    #goldLaserWire {
+      stroke: #ffe685;
+      stroke-width: 2.5;
+      fill: none;
+      filter: url(#laserGlow) drop-shadow(0 0 6px rgba(229, 169, 60, 0.9));
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: drawWire 0.5s ease-out forwards;
+    }
+
+    @keyframes drawWire {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .target-anchor {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      transform: translate(50%, -50%);
+    }
+
+    .pins-dock {
+      position: absolute;
+      right: 18px;
+      left: auto;
+      top: 48%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    .gold-dock-pin {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 19, 37, 0.75);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .dock-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e5a93c;
+      box-shadow: 0 0 8px #e5a93c;
+      transition: transform 0.2s;
+    }
+
+    .dock-label {
+      color: #f7dfa5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .gold-dock-pin:hover, .gold-dock-pin.active {
+      background: rgba(229, 169, 60, 0.25);
+      border-color: #ffe685;
+      transform: translateX(-5px);
+      box-shadow: 0 0 15px rgba(229, 169, 60, 0.5);
+    }
+
+    .gold-dock-pin.active .dock-dot {
+      background: #ffffff;
+      box-shadow: 0 0 12px #fff, 0 0 20px #e5a93c;
+      transform: scale(1.3);
+    }
+
+    .gold-dock-pin.active .dock-label {
+      color: #ffffff;
+    }
+
+    .mural-explanation-box {
+      background: rgba(10, 15, 25, 0.45);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      text-align: right;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .explain-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffc95c;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    }
+
+    .explain-body {
+      color: #edd59a;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin: 0;
+      text-align: justify;
+    }
+
+    @media (max-width: 1050px) {
+      .hero-dual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* سكشن التوثيق التفصيلي بعرض الصفحة */
+    .archaeology-details-section {
+      max-width: 1300px;
+      margin: 40px auto 80px auto;
+      padding: 0 20px;
+      direction: rtl;
+    }
+
+    .glass-full-card {
+      background: rgba(10, 14, 23, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .details-text-col {
+      color: #f1f5f9;
+      line-height: 1.85;
+    }
+
+    .details-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.12);
+      color: #f3c64f;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .details-main-title {
+      background: linear-gradient(135deg, #fff2a6 0%, #f3c64f 50%, #c59b27 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0 0 20px 0;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      filter: drop-shadow(0 2px 8px rgba(243, 198, 79, 0.25));
+    }
+
+    .details-block {
+      margin-bottom: 22px;
+    }
+
+    .details-block h3 {
+      color: #f3c64f;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .details-block p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #e2c98d;
+      text-align: justify;
+      line-height: 1.9;
+    }
+
+    .family-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+    }
+
+    .family-list li {
+      position: relative;
+      padding-right: 20px;
+      margin-bottom: 10px;
+      color: #e2c98d;
+      line-height: 1.8;
+    }
+
+    .family-list li::before {
+      content: "◆";
+      color: #f3c64f;
+      position: absolute;
+      right: 0;
+      font-size: 0.8rem;
+    }
+
+    .details-image-col {
+      position: sticky;
+      top: 30px;
+    }
+
+    .image-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #f3c64f;
+    }
+
+    @media (max-width: 900px) {
+      .glass-full-card {
+        grid-template-columns: 1fr;
+      }
+      .details-image-col {
+        position: static;
+      }
+    }
+
+    /* سكشن معرض الـ 12 صورة */
+    .gallery-10-section {
+      width: 100%;
+      max-width: 1560px;
+      margin: 44px auto 85px auto;
+      padding: 0 18px;
+      direction: rtl;
+      box-sizing: border-box;
+    }
+
+    .gallery-10-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .gallery-10-title {
+      background: linear-gradient(135deg, #fff2a6 0%, #f3c64f 50%, #c59b27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 10px 0 8px 0;
+      filter: drop-shadow(0 2px 8px rgba(243, 198, 79, 0.25));
+    }
+
+    .gallery-10-subtitle {
+      color: #e2c98d;
+      font-size: 1rem;
+    }
+
+    .gallery-10-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    @media (max-width: 1100px) {
+      .gallery-10-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .gallery-10-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gallery-10-section .gallery-card {
+      box-sizing: border-box;
+      width: 100%;
+      height: 390px;
+      background: rgba(10, 14, 23, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      overflow: hidden;
+      transform: none;
+    }
+
+    .gallery-10-section .gallery-card:hover {
+      transform: none;
+      border-color: rgba(243, 198, 79, 0.68);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.62), 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+
+    .gallery-10-section .gallery-card-img-wrap {
+      box-sizing: border-box;
+      width: 100%;
+      height: 275px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .gallery-10-section .gallery-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: none;
+      transition: none;
+    }
+
+    .gallery-10-section .gallery-card-title {
+      color: #ffc95c;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gallery-10-section .gallery-card-hint {
+      color: #edd59a;
+      font-size: 0.9rem;
+      opacity: 0.92;
+      flex-shrink: 0;
+    }
+
+    /* محراب القبة الفلكية */
+    .vault-sanctum-section {
+      width: 100%;
+      max-width: 1560px;
+      margin: 24px auto 95px auto;
+      padding: 0 18px;
+      direction: rtl;
+      box-sizing: border-box;
+    }
+
+    .vault-sanctum-frame {
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 232, 163, 0.22) 0%, rgba(229, 169, 60, 0.08) 42%, rgba(8, 12, 22, 0.68) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(243, 198, 79, 0.36);
+      border-top: 2px solid rgba(255, 240, 185, 0.8);
+      border-radius: 190px 190px 28px 28px;
+      padding: 58px 38px 40px 38px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.72),
+        0 0 40px rgba(229, 169, 60, 0.12),
+        inset 0 24px 55px rgba(255, 232, 163, 0.1);
+      overflow: hidden;
+    }
+
+    .vault-sanctum-frame::before {
+      content: "";
+      position: absolute;
+      inset: 12px 12px 0 12px;
+      border-top: 1px dashed rgba(255, 226, 145, 0.35);
+      border-radius: 180px 180px 20px 20px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .vault-sanctum-frame {
+        border-radius: 54px 54px 22px 22px;
+        padding: 36px 18px 26px 18px;
+      }
+
+      .vault-sanctum-frame::before {
+        border-radius: 46px 46px 16px 16px;
+      }
+    }
+
+    .vault-sanctum-header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 26px;
+    }
+
+    .vault-sanctum-title {
+      background: linear-gradient(180deg, #fff6c2 0%, #f3c64f 55%, #b98520 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin: 10px 0 8px 0;
+      filter: drop-shadow(0 4px 16px rgba(229, 169, 60, 0.25));
+    }
+
+    .vault-sanctum-sub {
+      color: #edd59a;
+      font-size: 1rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .vault-stage-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    @media (max-width: 980px) {
+      .vault-stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vault-jewel-box {
+      position: relative;
+      border-radius: 18px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 232, 163, 0.35), rgba(229, 169, 60, 0.08), rgba(255, 232, 163, 0.25));
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+  .vault-jewel-inner {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(5, 9, 18, 0.65);
+  min-height: 360px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.vault-jewel-inner.is-panning {
+  cursor: grabbing;
+}
+
+.vault-jewel-inner img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+.vault-jewel-inner.has-frame img {
+  filter: brightness(0.95) contrast(1.06);
+}
+
+    /* الفريم الذهبي اللامع فوق الجزء المحدد في شاشة العرض */
+    .vault-gold-frame {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      border-radius: 10px;
+      border: 2.5px solid #ffe8a3;
+      box-shadow:
+        0 0 0 9999px rgba(3, 6, 13, 0.86),
+        0 0 20px rgba(255, 232, 163, 0.98),
+        0 0 40px rgba(229, 169, 60, 0.85),
+        inset 0 0 16px rgba(255, 240, 185, 0.65);
+      transition:
+        left 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
+    }
+
+    .vault-gold-frame.visible {
+      opacity: 1;
+      animation: goldFrameShimmer 2.2s ease-in-out infinite;
+    }
+
+    @keyframes goldFrameShimmer {
+      0%, 100% {
+        border-color: #ffe8a3;
+        box-shadow:
+          0 0 0 9999px rgba(3, 6, 13, 0.86),
+          0 0 18px rgba(255, 232, 163, 0.95),
+          0 0 36px rgba(229, 169, 60, 0.82),
+          inset 0 0 14px rgba(255, 240, 185, 0.55);
+      }
+      50% {
+        border-color: #fff8d6;
+        box-shadow:
+          0 0 0 9999px rgba(3, 6, 13, 0.9),
+          0 0 26px rgba(255, 245, 195, 1),
+          0 0 48px rgba(243, 198, 79, 0.95),
+          inset 0 0 20px rgba(255, 248, 214, 0.78);
+      }
+    }
+
+    .vault-expand-btn {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 4;
+      background: rgba(168, 116, 24, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #9e6b12;
+      border: 1px solid rgba(158, 107, 18, 0.55);
+      border-radius: 9px;
+      padding: 7px 15px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+    }
+
+    .vault-expand-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(168, 116, 24, 0.22);
+      color: #b57c18;
+      box-shadow: none;
+    }
+
+    .vault-expand-btn.hidden-for-texts {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .vault-reset-zoom-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 4;
+      background: rgba(11, 19, 37, 0.88);
+      color: #ffe8a3;
+      border: 1px solid rgba(255, 232, 163, 0.55);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      transition: all 0.2s ease;
+    }
+
+    .vault-reset-zoom-btn:hover {
+      background: rgba(229, 169, 60, 0.28);
+      color: #ffffff;
+    }
+
+    .vault-narrative-box {
+      background: rgba(9, 14, 26, 0.55);
+      border: 1px solid rgba(243, 198, 79, 0.28);
+      border-radius: 18px;
+      padding: 24px;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .vault-narrative-box.is-switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .vault-chapter-tag {
+      display: inline-block;
+      color: #ffe294;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .vault-chapter-heading {
+      color: #ffc95c;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .vault-chapter-text {
+      color: #f7dfa5;
+      font-size: 0.98rem;
+      line-height: 1.95;
+      text-align: justify;
+      margin-bottom: 14px;
+    }
+
+    .vault-band-note-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(229, 169, 60, 0.14);
+      border: 1px solid rgba(255, 232, 163, 0.45);
+      box-shadow: 0 0 16px rgba(229, 169, 60, 0.18);
+      color: #fff3c4;
+      font-size: 0.92rem;
+      line-height: 1.8;
+      display: none;
+    }
+
+    .vault-bands-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .vault-band-pill {
+      background: rgba(16, 25, 46, 0.72);
+      border-right: 3px solid rgba(243, 198, 79, 0.55);
+      border-top: 1px solid rgba(243, 198, 79, 0.2);
+      border-left: 1px solid rgba(243, 198, 79, 0.2);
+      border-bottom: 1px solid rgba(243, 198, 79, 0.2);
+      border-radius: 9px;
+      padding: 9px 13px;
+      color: #edd59a;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vault-band-pill:hover {
+      border-right-color: #ffe8a3;
+      border-color: rgba(255, 232, 163, 0.6);
+      background: rgba(24, 36, 65, 0.88);
+      transform: translateX(-4px);
+      color: #fff4c4;
+    }
+
+    .vault-band-pill.active-band {
+      background: linear-gradient(90deg, rgba(229, 169, 60, 0.26), rgba(16, 25, 46, 0.9));
+      border-right: 4px solid #ffe8a3;
+      border-color: rgba(255, 232, 163, 0.85);
+      box-shadow: 0 0 18px rgba(229, 169, 60, 0.25);
+      color: #fff8d6;
+    }
+
+    .vault-band-cue {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid #f3c64f;
+      background: transparent;
+      transition: all 0.22s ease;
+    }
+
+    .vault-band-pill:hover .vault-band-cue {
+      background: rgba(255, 232, 163, 0.55);
+      box-shadow: 0 0 8px rgba(255, 232, 163, 0.7);
+    }
+
+    .vault-band-pill.active-band .vault-band-cue {
+      background: #ffe8a3;
+      box-shadow: 0 0 10px #ffe8a3;
+      transform: scale(1.2);
+    }
+
+    .vault-selector-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(243, 198, 79, 0.22);
+    }
+
+    .vault-selector-btn {
+      background: rgba(11, 19, 37, 0.72);
+      color: #f7dfa5;
+      border: 1px solid rgba(243, 198, 79, 0.32);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .vault-selector-btn:hover,
+    .vault-selector-btn.active {
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 50%, #c98e28 100%);
+      color: #0b0f19;
+      border-color: #ffe8a3;
+      box-shadow: 0 0 18px rgba(229, 169, 60, 0.35);
+    }
+
+    .gallery-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 13, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .gallery-modal-backdrop.active {
+      display: flex;
+    }
+
+    .gallery-modal-box {
+      background: rgba(10, 15, 28, 0.55);
+      border: 1px solid rgba(243, 198, 79, 0.45);
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      position: relative;
+      text-align: right;
+      direction: rtl;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .gallery-modal-close {
+      position: sticky;
+      top: 0;
+      float: left;
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 50%, #c98e28 100%);
+      color: #0b0f19;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .gallery-modal-img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 12px 0 12px 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .extra-img-switch {
+      display: none;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .extra-img-btn {
+      background: rgba(10, 15, 28, 0.7);
+      color: #edd59a;
+      border: 1px solid rgba(243, 198, 79, 0.35);
+      border-radius: 8px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .extra-img-btn.active,
+    .extra-img-btn:hover {
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 50%, #c98e28 100%);
+      color: #0b0f19;
+      border-color: #ffe8a3;
+    }
+
+    .gallery-modal-title {
+      color: #f3c64f;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .gallery-modal-desc {
+      color: #edd59a;
+      font-size: 1rem;
+      line-height: 1.9;
+      text-align: justify;
+    }
+
+    .gallery-modal-desc-wrap {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease 0.16s, transform 0.35s ease 0.16s;
+    }
+
+    .gallery-modal-backdrop.show-content .gallery-modal-desc-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-modal-img.flying-anim {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      will-change: transform;
+    }
+  
+    /* طبقة تعتيم باقي الصفحة وقت الشرح مع الحفاظ على الطابع الذهبي للموقع */
+    .page-focus-dimmer {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 13, 0.56);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    body.band-explaining .page-focus-dimmer {
+      opacity: 1;
+    }
+
+    body.band-explaining .vault-sanctum-section {
+      position: relative;
+      z-index: 50;
+    }
+
+    body.band-explaining .vault-narrative-box,
+    body.band-explaining .vault-band-note-box {
+      position: relative;
+      z-index: 65;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-focus-dimmer" id="pageFocusDimmer"></div>
+
+  <!-- شريط التنقل -->
+  <header class="tomb-navbar">
+    <a href="index.html" class="btn-back">← العودة للرئيسية</a>
+    <h1>مقبرة سي آمون (Si-Amun)</h1>
+  </header>
+
+  <!-- جسم الصفحة -->
+  <main class="content-container">
+    <div class="hero-dual-grid">
+
+      <!-- 1. العمود الأيمن: النص والمقدمة -->
+      <div class="side-panel text-side">
+        <div class="tomb-badge-wrapper">
+          <span class="gold-pulse-dot"></span>
+          <span class="tomb-badge">واحة سيوة • جبل الموتى • القرن الـ 3 ق.م</span>
+        </div>
+
+        <h1 class="tomb-title-clean">مقبرة سـي آمـــون</h1>
+
+        <p class="tomb-desc-clean">
+          تُعد مقبرة <strong>"سي آمون"</strong> (ومعنى اسمه حرفياً: رجل آمون) أعظم وأغنى مقابر جبل الموتى بواحة سيوة. صاحبها رجل ثري من كبار ملاك الأراضي والتجار الذين عاشوا في سيوة حين كانت محطة حيوية لقوافل التجارة؛ والده إغريقي يدعى «بريتو» هاجر من قورينة، ووالدته مصرية تُدعى «نفر-حوت» (جميلة الوجه). ورغم عدم تقلده أي منصب رسمي أو ديني، عكست مقبرته الفخمة مزيجاً استثنائياً بين العقيدة المصرية القديمة والتقاليد الفنية الإغريقية.
+        </p>
+
+        <div class="facts-list-clean">
+          <div class="fact-row">
+            <span class="fact-tag">🏛️ الموقع والتخطيط:</span>
+            <span class="fact-text">غرب مقبرة ميسو-إيزيس، بمدخل على هيئة الكورنيش المصري.</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-tag">👤 الهوية والملامح:</span>
+            <span class="fact-text">لحية وشعر يوناني مجعد، مع اعتناق كامل للديانة المصرية.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. العمود الأيسر: الجدارية التفاعلية المعكوسة بالخيط الذهبي المتوهج -->
+      <div class="side-panel mural-side">
+        <div class="mural-stage" id="muralStage">
+          <img src="siamun-mural.png" alt="جدارية سي آمون" class="mural-frame-img" id="muralImg">
+
+          <svg class="gold-wire-svg" id="goldWireSvg">
+            <path id="goldLaserWire" d="" />
+            <filter id="laserGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </svg>
+
+          <div class="target-anchor" id="target-1" style="top: 7%; right: 67%;"></div>
+          <div class="target-anchor" id="target-2" style="top: 18%; right: 42%;"></div>
+          <div class="target-anchor" id="target-3" style="top: 32%; right: 52%;"></div>
+          <div class="target-anchor" id="target-4" style="top: 55%; right: 38%;"></div>
+          <div class="target-anchor" id="target-5" style="top: 58%; right: 78%;"></div>
+
+          <div class="pins-dock">
+            <button class="gold-dock-pin active" id="pin-1" onclick="switchPoint(1)" title="الإفريز: الخراطيش الغفل">
+              <span class="dock-dot"></span>
+              <span class="dock-label">الخراطيش</span>
+            </button>
+            <button class="gold-dock-pin" id="pin-2" onclick="switchPoint(2)" title="شريط النصوص والوريدات">
+              <span class="dock-dot"></span>
+              <span class="dock-label">شريط النصوص</span>
+            </button>
+            <button class="gold-dock-pin" id="pin-3" onclick="switchPoint(3)" title="الإلهة نخبت">
+              <span class="dock-dot"></span>
+              <span class="dock-label">الإلهة نِخبت</span>
+            </button>
+            <button class="gold-dock-pin" id="pin-4" onclick="switchPoint(4)" title="سي آمون">
+              <span class="dock-dot"></span>
+              <span class="dock-label">سي آمون</span>
+            </button>
+            <button class="gold-dock-pin" id="pin-5" onclick="switchPoint(5)" title="الابن الأكبر وطقس فتح الفم">
+              <span class="dock-dot"></span>
+              <span class="dock-label">طقس فتح الفم</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mural-explanation-box" id="explainBox">
+          <h4 class="explain-title" id="expTitle">الإفريز العلوي: الخراطيش الغُفل</h4>
+          <p class="explain-body" id="expBody">
+            يتألف التصميم الأول القريب من المدخل من خراطيش غُفل من النقوش وفوقها خط عرضه أربعة سنتيمترات مقسم إلى مربعات صغيرة وتحت الخراطيش يوجد خط من رسوم الوريدات.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <section class="archaeology-details-section">
+    <div class="glass-full-card">
+      <div class="details-text-col">
+        <span class="details-badge">التوثيق الأثري الشامل • واحة سيوة</span>
+        <h2 class="details-main-title">صاحب المقبرة: سي - آمون</h2>
+
+        <div class="details-block">
+          <h3>✦ المكانة الاجتماعية والمظهر</h3>
+          <p>
+            صاحب هذه المقبرة رجل يدعى «سي - آمون»، وتظهر صورته على الجدران في عدة مناظر مطلقاً لحيته وله شعر أسود كثيف مجعد وبشرة بيضاء. ومن الجدير بالملاحظة أننا لم نجد له ألقاباً؛ أي أنه لم يتقلد منصباً دينياً في أحد المعابد كما لم يكن من رجال الإدارة في الواحة. ورغم ذلك، فإن مقبرته تدل على أنه كان رجلاً مهماً توافرت له الثروة التي تمكنه من إقامة مثل هذه المقبرة الضغمة، ويغلب على الظن أنه كان من ملاك الأراضي أو من كبار التجار.
+          </p>
+        </div>
+
+        <div class="details-block">
+          <h3>✦ دلالة الاسم وأفراد الأسرة</h3>
+          <ul class="family-list">
+            <li><strong>معنى الاسم والوالد:</strong> يعني اسمه حرفياً «رجل آمون» وهو اسم مصري شائع، بينما كان والده يسمى «بريتو» وهو اسم غير مصري بأي حال من الأحوال.</li>
+            <li><strong>الأم:</strong> كانت تدعى «نفر حرت» بمعنى «جميلة الوجه»، والمناظر الباقية في المقبرة لا تتضمن رسماً لأي منهما، أما باقي أفراد الأسرة المصورين فهم زوجة سي آمون وابناه الاثنان.</li>
+            <li><strong>الزوجة والأبناء:</strong> تتميز زوجته بلون بشرتها الخمري المائل للحمرة وكانت تسمى «رعت». أما ابنه الأكبر فإن بشرته شقراء مثل بشرة والده، بينما شابه لون بشرة الابن الأصغر لون بشرة أمه، وكان هو الابن المفضل لدى والده ونراه مرتدياً زي شاب يوناني من سنه في ذلك الوقت.</li>
+          </ul>
+        </div>
+
+        <div class="details-block">
+          <h3>✦ الجذور الإغريقية والهوية المزدوجة</h3>
+          <p>
+            قد يكون والد سي - آمون يونانياً هاجر إلى مصر — إما من اليونان أو من قورينه — وتزوج من سيدة مصرية واعتنق الديانة المصرية. ورغم أن سي - آمون تزوج هو الآخر من سيدة مصرية، إلا أن اعتزازه بأصله اليوناني جعله يطلق لحيته وشعره الأسود المجعد على الطريقة اليونانية، ويجعل ابنه يرتدي ملابس مثل ملابس أبناء اليونانيين.
+          </p>
+        </div>
+
+        <div class="details-block">
+          <h3>✦ السياق التاريخي والتجاري</h3>
+          <p>
+            حينما عاش سي - آمون في سيوة، كانت هذه الواحة محطة في غاية الأهمية للقوافل بين «قورينه» على الساحل وبين السودان؛ فمنذ نشأة قورينه حوالي ٦٣٠ ق.م شغلت مركزاً تجارياً حيوياً، إلا أننا لا نستطيع القول ما إذا كان أبوه قد عاش في سيوة أم لا. ويرجع تاريخ المقبرة إلى القرن الثالث قبل الميلاد.
+          </p>
+        </div>
+      </div>
+
+      <div class="details-image-col" style="display: flex; flex-direction: column; gap: 35px;">
+        <div style="background: rgba(3, 6, 13, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); text-align: center;">
+          <div style="background: transparent; border: none; padding: 0; overflow: hidden;">
+            <img src="amun1.jpeg" alt="منظر صاحب المقبرة سي آمون وأفراد أسرته" style="width: 100%; height: auto; max-height: 600px; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto;">
+          </div>
+          <p class="image-caption" style="margin-top: 14px; color: #f3c64f; font-size: 1.05rem; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.9);">توثيق جداري لصاحب المقبرة «سي آمون» وابنه</p>
+        </div>
+
+        <div style="background: rgba(3, 6, 13, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); text-align: center;">
+          <div style="background: transparent; border: none; padding: 0; overflow: hidden;">
+            <img src="amun-diagram.png" alt="الرسم التخطيطي لمقبرة سي آمون" style="width: 100%; height: auto; max-height: 450px; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto;">
+          </div>
+          <p class="image-caption" style="margin-top: 14px; color: #f3c64f; font-size: 1.05rem; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.9);">مخطط توضيحي وتخطيطي للجدارية</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- معرض الـ 12 صورة -->
+  <section class="gallery-10-section" id="gallery10Section">
+    <div class="gallery-10-header">
+      <span class="details-badge">الأرشيف البصري • 12 مشهداً وتفاصيل</span>
+      <h2 class="gallery-10-title">معرض التوثيق الأثري لسي آمون</h2>
+      <p class="gallery-10-subtitle">اضغط على أي بطاقة لعرض الصورة بحجم أوضح وقراءة الشرح التوثيقي الكامل</p>
+    </div>
+
+    <div class="gallery-10-grid" id="gallery10Grid"></div>
+  </section>
+
+  <!-- محراب القبة الفلكية -->
+  <section class="vault-sanctum-section" id="vaultSanctumSection">
+    <div class="vault-sanctum-frame">
+      <div class="vault-sanctum-header">
+        <span class="details-badge">جوهرة التوثيق العلوي • قبة السماء في مقبرة سي آمون</span>
+        <p class="vault-sanctum-sub">إطلالة علوية متكاملة على هندسة السقف، أشرطته الخمسة، رمزية الصقور والعقبان، ورحلة قارب الشمس</p>
+      </div>
+
+      <div class="vault-stage-grid">
+        <div class="vault-jewel-box">
+          <div class="vault-jewel-inner" id="vaultJewelInner">
+            <img id="vaultActiveImg" src="ceiling-falcons.png" alt="زخرفة سقف مقبرة سي آمون">
+            <div class="vault-gold-frame" id="vaultGoldFrame"></div>
+            <button type="button" class="vault-expand-btn" id="vaultExpandBtn" onclick="openVaultModal()">🔍 تكبير المشهد</button>
+          </div>
+        </div>
+
+        <div class="vault-narrative-box">
+          <span class="vault-chapter-tag" id="vaultChapterTag">الفصل 01 • العمارة والحفظ</span>
+          <h3 class="vault-chapter-heading" id="vaultChapterHeading">تخطيط السقف وحالة الحفظ والتقسيمات الثلاثة</h3>
+          <p class="vault-chapter-text" id="vaultChapterText">
+            وتنقسم زخرفة السقف إلى ثلاثة أجزاء، فعلى منتصف الحجرة توجد خمسة خطوط أفقية عريضة تربط بين الجدارين كل منها مختلف في تصميمه.
+          </p>
+
+          <div class="vault-bands-grid" id="vaultBandsBox"></div>
+          <div class="vault-band-note-box" id="vaultBandNoteBox"></div>
+        </div>
+      </div>
+
+      <div class="vault-selector-bar">
+        <button type="button" class="vault-selector-btn active" onclick="selectVaultChapter(0, this)">1. حالة الحفظ والخطوط الخمسة</button>
+        <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(1, this)">2. الصقور والعقبان والوريدات</button>
+        <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(2, this)">3. قوارب الشمس (الساعة الأولى)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة الشرح المنبثقة الخاصة بالمعرض والمحراب -->
+  <div class="gallery-modal-backdrop" id="gallery10Modal" onclick="closeGallery10Modal(event)">
+    <div class="gallery-modal-box" onclick="event.stopPropagation()">
+      <button class="gallery-modal-close" onclick="closeGallery10Modal(event)">✕ إغلاق</button>
+      <img src="" alt="" class="gallery-modal-img" id="gallery10ModalImg">
+
+      <div class="extra-img-switch" id="extraImgSwitch">
+        <button type="button" class="extra-img-btn active" id="btnMainImg">المنظر الحالي (أوزيريس)</button>
+        <button type="button" class="extra-img-btn" id="btnSecondImg">صورة إضافية</button>
+      </div>
+
+      <div class="gallery-modal-desc-wrap">
+        <h3 class="gallery-modal-title" id="gallery10ModalTitle"></h3>
+        <p class="gallery-modal-desc" id="gallery10ModalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const gallery10Items = [
+      {
+        img: "amun-1.jpg",
+        title: "مدخل المقبرة وواجهتها",
+        desc: "تتجه فتحة المقبرة نحو الشمال، وكان يتقدمها فناء نحتت فيه مقبرتان أخريتان، واحدة ناحية الشرق والأخرى ناحية الغرب، ويمكن الوصول إلى المدخل عن طريق درج. أما المدخل نفسه فإنه مصمم على هيئة الكورنيش، أما واجهة المقبرة فلا تحمل أي نقوش ولم يبقَ عليها أي آثار لألوان."
+      },
+      {
+        img: "amun-2.png",
+        title: "الجدار الغربي",
+        desc: "تتوزع مناظر هذا الجدار في صفين، ففي النصف الشمالي من الصف العلوي صُوِّرت قاعة المحاكمة حيث يشاهد أوزيريس جالساً في هيكله وأمامه منظر وزن القلب بالإضافة إلى الأرباب الاثنين وأربعين. وإلى يمين الميزان يقف الوحش ((عم)) وصاحب المقبرة الذي تحميه الإلهة ماعت. ولسوء الحظ فإن ثلاث فجوات حُفرت في هذا المنظر مما أدى إلى إتلاف معظمه، ورغم ذلك فقد بقيت بعض أجزاء من المنظر."
+      },
+      {
+        img: "amun-3.jpeg",
+        title: "سي آمون وابنه",
+        desc: "وعلى سبيل المثال: الإله أوزيريس والوحش ((عم)) الذي كان من المفروض أنه سيلتهم المذنب، وقد بقى جزء كبير من النص المصاحب للمنظر، وفي الصف الأسفل بالقرب من المدخل نرى سي - آمون جالساً على كرسي بينما يقف أمامه ابنه الأصغر ذو الشعر الكثيف الأسود المجعد مرتدياً عباءة قصيرة يونانية الطراز."
+      },
+      {
+        img: "amun-4.jpg",
+        title: "الإلهة نوت وشجرة الجميز",
+        desc: "وتظهر على مقبرة الإلهة نوت، وهي ربة السماء، بجوار شجرة الجميز المقدسة. وفي يدها اليمنى صحيفة عليها قرابين من الخبز، بينما تمسك بيدها اليسرى إناءً وتصب منه الماء في بركة، وبين فرعي الماء المتدفقين رسمت سلسلة من علامات الحياة (العنخ)."
+      },
+      {
+        img: "amun-5.png",
+        extraImg: "amun-5-extra.png",
+        title: "قاعة المحاكمة — الجدار الشمالي",
+        desc: "تتوزع مناظر هذا الجدار في صفين، ففي النصف الشمالي من الصف العلوي صورت قاعة المحاكمة حيث يشاهد أوزيريس جالسًا في هيكله وأمامه منظر وزن القلب بالإضافة إلى الأرباب الاثنين والأربعين. وإلى يمين الميزان يقف الوحش «عم» وصاحب المقبرة الذي تحميه الإلهة ماعت. ولسوء الحظ فإن ثلاث فجوات حفرت في هذا المنظر مما أدى إلى إتلاف معظمه، ورغم ذلك فقد بقيت بعض أجزاء من المنظر وعلى سبيل المثال: الإله أوزيريس والوحش «عم» الذي كان من المفروض أنه سيلتهم المذنب."
+      },
+      {
+        img: "amun-6.jpg",
+        title: "سي آمون وعصا الأبنوس — النصف الجنوبي",
+        desc: "تستمر المناظر على النصف الجنوبي من الجدار؛ ففي الصف الأعلى نجد رسماً لباب وهمي وإلى يساره نشاهد سي ـ آمون جالساً على مقعد من طراز مألوف لدينا وممسكاً بعصا طويلة من الأبنوس المطعم بالذهب، وإلى يمين الباب الوهمي كان مصوراً ستة آلهة بقي منهم اثنان فقط هما رع ـ حورس ونفتيس (شكل 72)."
+      },
+      {
+        img: "amun-7.jpg",
+        title: "منظر التحنيط وأبناء حورس — الصف الأسفل",
+        desc: "وفي الصف الأسفل يوجد منظر التحنيط حيث المومياء ممدة على سرير اوزيريس ويتولى انوبيس امر الجثمان بينما تقف ايزيس عند رأس زوجها ونفتيس عند قدمية وخلف نفتيس يقف ابناء حورس الأربعة امستى وحابى ودواموتف وقبحسنوف."
+      },
+      {
+        img: "amun-8.png",
+        title: "سي آمون، الابن الأكبر وزوجته — الصف السفلي",
+        desc: "ويصور المنظر الأخير في الصف السفلى سى ـ آمون جالسا على كرسى ممسكا برمز الحياة فى يد ورمز التنفس فى اليد الأخرى وأمامه صندوق ظهرت عليه الأدوات التى كانت تستخدم فى طقس فتح الفم وعلى الجانب الآخر وقف الابن الأكبر للمتوفى مرتديا جلد فهد وممسكا بكلتا يديه بالادوات المستخدمة فى هذا الطقس ويمكن رؤية زوجة سى ـ آمون واقفة خلفه ( اى خلف الابن الأكبر) ولسوء الحظ فقد تمكن بعض الاشخاص فى وقت ما بعد عام ١٩٦٥ من قطع صورة سى ـ آمون وسرقتها ، وكان الجدار المقابل لمدخل المقبرة حيث نحتت حجرة الدفن تزينه النقوش ولكن لم يبق منها شئ"
+      },
+      {
+        img: "amun-9.png",
+        title: "موكب المومياء وظلة القارب — الجدار الشرقي",
+        desc: "عند دخولنا المقبرة نجد إلى اليسار، ان الجدار كان مقسما إلى صفين : الصف الأسفل وعليه منظر يصور المومياء داخل ظلة قارب ومحمولا على عربة ذات عجل ويجرها شخصان وإلى يسار الظلة يظهر طائر البا برأسه الأدمى وإلى يمينه يقف الاله وبواوت مصوراً على هيئة ابن آوى وتتقدم الظلة اعلام الالهة حورس وتحوت وانوبيس ، ومقدمة القارب ممثلة على هيئة زهرة اللوتس فى حين ان مؤخرته قد تهشمت ."
+      },
+      {
+        img: "amun-10.png",
+        title: "الطرف الشمالي للجدار - طقس فتح الفم",
+        desc: "وفى الطرف الشمالى للجدار الشرقى يوجد تصوير لباب وهنا نرى على يمينه سى ـ آمون بينما تحلق الالهة الرخمة نخبت فوق رأسه وإلى الخلف منه صندوق الأدوات الخاصة بطقس فتح الفم ونرى كذلك ابنه الذى يرتدى جلد فهد ويمسك فى يده اليسرى ادوات ألورت حكاو والتى كانت تستخدم فى مثل هذا الطقس ومن الملاحظ ان الالهة الرخمة قد صورت بعناية فائقة وبذوق فنى رفيع وكانت كاملة عند الكشف عن المقبرة"
+      },
+      {
+        img: "amun-11.png",
+        title: "مشهد التعبد للآلهة",
+        desc: "ويرى سى آمون وهو يتعبد لعدد من الالهه ومن المحتمل أن مائدة غنية بقرابينها كانت مصورة امامه ولكنها ضاعت حينما قطعت احدى الفجوات فى هذا الجدار . ويتقدم الالهة آمون الذى تتبعه الـهـ يحتمل جدا ان تكون زوجته موت وخلفها تقف حتحور متجهة نحو اليمين وممسكة بالاله دوامونف بكلتا يديها"
+      },
+      {
+        img: "amun-12.png",
+        title: "تعبد سي آمون لأوزيريس وإيزيس",
+        desc: "وعلى الجانب الآخر من الفجوة صور الهان ينظران ناحية اليمين اولهما هو الاله ماحيسا الممثل بجسم انسان ورأس أسد وثانيهما انثى تمسك فى يدها اليمنى بشخشيخة حاتحور. وآخر منظر من مناظر هذا الجدار يصور سى ـ آمون واقفا يتعبد لأوزيريس وايزيس، ولم يمكن العمل قد اكتمل فى تصوير مناظر هذه المقبرة ففى المناظر السالف ذكرها لازال فى امكاننا ان نرى شبكة المربعات التى رسمها الفنان قبل ما كان يعتبره العمل النهائى بكل الوانه ( شكل ٧٧ ) وقد صورت ملابس الآلهة بعناية فائقة والواقع انها تعتبر من افضل نماذج الفن المصرى من العصر المتأخر ."
+      }
+    ];
+
+    /* الخطوط الخمسة:
+       - 3 خطوط محددة بالطول ولها شرح من النص وفق تعديلاتك
+       - آخر خطين يذكر فيهما ما جاء في النص فقط بدون زيادة أو نقصان */
+    const fiveBandsFocus = [
+      {
+        id: "stars",
+        label: "الخط الأول: النجوم",
+        pillHtml: "<strong>الخط الأول:</strong> صف مزدوج من النجوم الملونه بالاصفر على أرضية زرقاء",
+        title: "الخط الأول: صف مزدوج من النجوم الملونه بالاصفر على أرضية زرقاء",
+        desc: "يتكون من صف مزدوج من النجوم الملونه بالاصفر على أرضية زرقاء.",
+        frame: { left: 83.5, top: 0, width: 15, height: 100 },
+        imgTransform: "none",
+        hideExpandBtn: false
+      },
+      {
+        id: "wood",
+        label: "الخط الثاني: تقليد جيد للخشب",
+        pillHtml: "<strong>الخط الثاني:</strong> تقليد جيد للخشب",
+        title: "الخط الثاني: تقليد جيد للخشب",
+        desc: "عبارة عن تقليد جيد للخشب.",
+        frame: { left: 78.3, top: 0, width: 6, height: 100 },
+        imgTransform: "none",
+        hideExpandBtn: false
+      },
+      {
+        id: "texts",
+        label: "الخط الثالث: النصوص",
+        pillHtml: "<strong>الخط الثالث:</strong> نصوص مكتوبة بعلامات ملونة بالأصفر على ارضية زرقاء",
+        title: "الخط الثالث: نصوص مكتوبة بعلامات ملونة بالأصفر على ارضية زرقاء",
+        desc: "نصوص مكتوبة بعلامات ملونة بالأصفر على ارضية زرقاء. ويوضح المصدر أن الخلفية كانت زرقاء للنصوص، ولكن لا يوجد دليل مادي على ذلك.",
+        frame: { left: 14, top: 50, width: 8, height: 47},
+        imgTransform: "translateX(16%) translateY(-8%) rotate(-2deg) scale(1.04)",
+        hideExpandBtn: true
+      },
+      {
+        id: "blue",
+        label: "الخط الرابع: الخط الأزرق",
+        pillHtml: "<strong>الخط الرابع:</strong> يذكر المصدر وجود خط ملون باللون الأزرق",
+        title: "الخط الرابع: الخط الأزرق",
+        desc: "يذكر المصدر وجود خط ملون باللون الأزرق.",
+        frame: null,
+        imgTransform: "none",
+        hideExpandBtn: false
+      },
+      {
+        id: "yellow",
+        label: "الخط الخامس: اللون الأصفر",
+        pillHtml: "<strong>الخط الخامس:</strong> يذكر المصدر خط كان ملوناً باللون الأصفر",
+        title: "الخط الخامس: اللون الأصفر",
+        desc: "يذكر المصدر خط كان ملوناً باللون الأصفر.",
+        frame: null,
+        imgTransform: "none",
+        hideExpandBtn: false
+      }
+    ];
+
+    const vaultChapters = [
+      {
+        tag: "الفصل 01 • العمارة والحفظ",
+        img: "ceiling-falcons.png",
+        title: "تخطيط السقف وحالة الحفظ والتقسيمات الثلاثة",
+        modalTitle: "السقف: حالة الحفظ والخطوط الأفقية الخمسة",
+        text: "وتنقسم زخرفة السقف إلى ثلاثة أجزاء، فعلى منتصف الحجرة توجد خمسة خطوط أفقية عريضة تربط بين الجدارين كل منها مختلف في تصميمه.",
+        bands: fiveBandsFocus
+      },
+      {
+        tag: "الفصل 02 • الرمزية السماوية",
+        img: "ceiling-falcons.png",
+        title: "صفوف الصقور والعقبان وشرائط الوريدات",
+        modalTitle: "السقف: الصقور والعقبان وشرائط الوريدات",
+        text: "وابتداءً من موضع النصوص حتى نهاية المقبرة فإن زخرفة السقف عبارة عن خط من الكتابة الهيروغليفية في الوسط، وعلى كل جانب توجد صفوف متتابعة من الصقور والعقبان أجنحتها منتشرة وتمسك بريش في مخالبها، ويمثل الصقر مصر السفلى بينما يمثل العقاب مصر العليا. وعلى جانبي كل واحد منهم رُسمت نجمتان، وعلى كل جانب من جانبي التقسيمات السالفة يوجد نوعان مختلفان من الوريدات منتظمة في شريط ملوّن.",
+        bands: []
+      },
+      {
+        tag: "الفصل 03 • رحلة الشروق",
+        img: "ceiling-boat.png",
+        title: "قوارب إله الشمس — الساعة الأولى من الشروق",
+        modalTitle: "السقف: قوارب إله الشمس — الساعة الأولى من الشروق",
+        text: "وهذه القوارب الستة التي يستخدمها إله الشمس أثناء رحلتي النهار والليل وكلها تتشابه في مظهرها العام حيث شُكّلت مقدماتها ومؤخراتها على هيئة الزهور ولكنها تختلف في تفاصيلها الداخلية الدقيقة كما تختلف الآلهة المصورة داخلها. والقارب الذي وقع عليه اختياري كمثال يصور الساعة الأولى من ساعات شروق الشمس حينما يخرج الإله خبر من بيضته بمساعدة إيزيس ونفتيس، في حين يقف حورس بالقرب من المجاديف بينما يقف تحوت خلف نفتيس.",
+        bands: []
+      }
+    ];
+
+    let currentVaultIndex = 0;
+    let activeBandIndex = null;
+    let panX = 0;
+let panY = 0;
+let panZoom = 1;
+let isVaultDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+
+function getBaseBandTransform() {
+  if (activeBandIndex !== null && fiveBandsFocus[activeBandIndex]) {
+    const t = fiveBandsFocus[activeBandIndex].imgTransform;
+    if (t && t !== "none") return t;
+  }
+  return "";
+}
+
+function clampVaultPan() {
+  const innerEl = document.getElementById("vaultJewelInner");
+  if (!innerEl) return;
+
+  const boxW = innerEl.clientWidth;
+  const boxH = innerEl.clientHeight;
+  const effectiveScale = Math.max(panZoom, 1);
+
+  const maxX = Math.max(120, ((boxW * effectiveScale) - boxW) / 2 + 80);
+  const maxY = Math.max(120, ((boxH * effectiveScale) - boxH) / 2 + 80);
+
+  panX = Math.min(maxX, Math.max(-maxX, panX));
+  panY = Math.min(maxY, Math.max(-maxY, panY));
+}
+
+function renderVaultImgTransform(smooth = false) {
+  const imgEl = document.getElementById("vaultActiveImg");
+  if (!imgEl) return;
+
+  clampVaultPan();
+  imgEl.style.transition = smooth
+    ? "opacity 0.28s ease, filter 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)"
+    : "none";
+
+  const base = getBaseBandTransform();
+ const activeScale = panZoom;
+  const userPart = `translate(${panX}px, ${panY}px) scale(${activeScale})`;
+  imgEl.style.transform = base ? `${base} ${userPart}` : userPart;
+}
+
+function resetFreePanZoom(smooth = true) {
+  panX = 0;
+  panY = 0;
+  panZoom = 1;
+  renderVaultImgTransform(smooth);
+}
+
+(function initVaultPanZoom() {
+  const innerEl = document.getElementById("vaultJewelInner");
+  if (!innerEl) return;
+
+  innerEl.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    isVaultDragging = true;
+    innerEl.classList.add("is-panning");
+    dragStartX = e.clientX - panX;
+    dragStartY = e.clientY - panY;
+    innerEl.setPointerCapture(e.pointerId);
+  });
+
+  innerEl.addEventListener("pointermove", (e) => {
+    if (!isVaultDragging) return;
+    panX = e.clientX - dragStartX;
+    panY = e.clientY - dragStartY;
+    renderVaultImgTransform(false);
+  });
+
+  function stopDrag(e) {
+    if (!isVaultDragging) return;
+    isVaultDragging = false;
+    innerEl.classList.remove("is-panning");
+    if (e && innerEl.hasPointerCapture(e.pointerId)) {
+      innerEl.releasePointerCapture(e.pointerId);
+    }
+  }
+
+  innerEl.addEventListener("pointerup", stopDrag);
+  innerEl.addEventListener("pointercancel", stopDrag);
+
+  innerEl.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const step = e.deltaY < 0 ? 0.2 : -0.2;
+    panZoom = Math.min(3, Math.max(1, Number((panZoom + step).toFixed(2))));
+    if (panZoom === 1) {
+      panX = 0;
+      panY = 0;
+    }
+    renderVaultImgTransform(false);
+  }, { passive: false });
+})();
+
+    function setExpandBtnVisibility(hide) {
+      const expandBtn = document.getElementById("vaultExpandBtn");
+      if (!expandBtn) return;
+      if (hide) {
+        expandBtn.classList.add("hidden-for-texts");
+      } else {
+        expandBtn.classList.remove("hidden-for-texts");
+      }
+    }
+
+    function resetBandFocus() {
+      activeBandIndex = null;
+      document.body.classList.remove("band-explaining");
+      document.querySelectorAll(".vault-band-pill").forEach(el => el.classList.remove("active-band"));
+
+      const innerEl = document.getElementById("vaultJewelInner");
+      const frameEl = document.getElementById("vaultGoldFrame");
+      const noteBox = document.getElementById("vaultBandNoteBox");
+
+      if (innerEl) innerEl.classList.remove("has-frame");
+      resetFreePanZoom(true);
+      if (frameEl) {
+        frameEl.classList.remove("visible");
+        frameEl.style.opacity = "0";
+      }
+      if (noteBox) {
+        noteBox.style.display = "none";
+        noteBox.innerHTML = "";
+      }
+      setExpandBtnVisibility(false);
+    }
+
+    function focusOnBand(bandIdx, pillEl) {
+      const band = fiveBandsFocus[bandIdx];
+      if (!band) return;
+
+      if (activeBandIndex === bandIdx) {
+        resetBandFocus();
+        return;
+      }
+
+      activeBandIndex = bandIdx;
+      document.body.classList.add("band-explaining");
+      document.querySelectorAll(".vault-band-pill").forEach(el => el.classList.remove("active-band"));
+      if (pillEl) pillEl.classList.add("active-band");
+
+      const innerEl = document.getElementById("vaultJewelInner");
+      const frameEl = document.getElementById("vaultGoldFrame");
+      const noteBox = document.getElementById("vaultBandNoteBox");
+
+      setExpandBtnVisibility(Boolean(band.hideExpandBtn));
+
+      if (noteBox) {
+        noteBox.style.display = "block";
+        noteBox.innerHTML = `<strong>${band.title}</strong><br>${band.desc}`;
+      }
+
+      panX = 0;
+      panY = 0;
+      panZoom = 1;
+
+      if (band.frame) {
+        if (innerEl) innerEl.classList.add("has-frame");
+        renderVaultImgTransform(true);
+        if (frameEl) {
+          frameEl.style.left = `${band.frame.left}%`;
+          frameEl.style.top = `${band.frame.top}%`;
+          frameEl.style.width = `${band.frame.width}%`;
+          frameEl.style.height = `${band.frame.height}%`;
+          frameEl.style.opacity = "1";
+          frameEl.classList.add("visible");
+        }
+      } else {
+        if (innerEl) innerEl.classList.remove("has-frame");
+        renderVaultImgTransform(true);
+        if (frameEl) {
+          frameEl.classList.remove("visible");
+          frameEl.style.opacity = "0";
+        }
+        }
+    }
+
+    function selectVaultChapter(index, btnEl) {
+      const chapter = vaultChapters[index];
+      if (!chapter) return;
+      currentVaultIndex = index;
+      resetBandFocus();
+
+      document.querySelectorAll(".vault-selector-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const narrativeBox = document.querySelector(".vault-narrative-box");
+      const imgEl = document.getElementById("vaultActiveImg");
+      const tagEl = document.getElementById("vaultChapterTag");
+      const headingEl = document.getElementById("vaultChapterHeading");
+      const textEl = document.getElementById("vaultChapterText");
+      const bandsBox = document.getElementById("vaultBandsBox");
+
+      const applyChapterContent = () => {
+        if (tagEl) tagEl.innerText = chapter.tag;
+        if (headingEl) headingEl.innerText = chapter.title;
+        if (textEl) textEl.innerText = chapter.text;
+
+        if (bandsBox) {
+          if (chapter.bands && chapter.bands.length) {
+            bandsBox.style.display = "grid";
+            bandsBox.innerHTML = chapter.bands
+              .map((b, i) => `
+                <div class="vault-band-pill" onclick="focusOnBand(${i}, this)">
+                  <span>${b.pillHtml}</span>
+                  <span class="vault-band-cue" aria-hidden="true"></span>
+                </div>
+              `)
+              .join("");
+          } else {
+            bandsBox.style.display = "none";
+            bandsBox.innerHTML = "";
+          }
+        }
+      };
+
+      if (narrativeBox) {
+        narrativeBox.classList.add("is-switching");
+        setTimeout(() => {
+          applyChapterContent();
+          narrativeBox.classList.remove("is-switching");
+        }, 140);
+      } else {
+        applyChapterContent();
+      }
+
+      if (imgEl && imgEl.getAttribute("src") !== chapter.img) {
+        imgEl.style.opacity = "0.25";
+        setTimeout(() => {
+          imgEl.src = chapter.img;
+          imgEl.alt = chapter.title;
+          imgEl.style.opacity = "1";
+        }, 150);
+      }
+    }
+
+    // تهيئة الفصل الأول عند التحميل
+    window.addEventListener("DOMContentLoaded", () => {
+      const firstBtn = document.querySelector(".vault-selector-btn");
+      selectVaultChapter(0, firstBtn);
+    });
+
+    function openVaultModal() {
+      const chapter = vaultChapters[currentVaultIndex];
+      if (!chapter) return;
+
+      const backdrop = document.getElementById("gallery10Modal");
+      const modalImg = document.getElementById("gallery10ModalImg");
+      const titleEl = document.getElementById("gallery10ModalTitle");
+      const descEl = document.getElementById("gallery10ModalDesc");
+      const switchBox = document.getElementById("extraImgSwitch");
+      const sourceImg = document.getElementById("vaultActiveImg");
+
+      activeSourceImg = sourceImg;
+      titleEl.innerText = chapter.modalTitle;
+      descEl.innerText = chapter.text;
+      if (switchBox) switchBox.style.display = "none";
+
+      backdrop.classList.remove("show-content");
+      modalImg.classList.remove("flying-anim");
+      modalImg.style.transition = "none";
+      modalImg.style.transform = "none";
+      modalImg.src = chapter.img;
+      modalImg.alt = chapter.title;
+      backdrop.classList.add("active");
+
+      if (sourceImg) {
+        const startRect = sourceImg.getBoundingClientRect();
+        const endRect = modalImg.getBoundingClientRect();
+
+        if (startRect.width > 0 && endRect.width > 0) {
+          const deltaX = (startRect.left + startRect.width / 2) - (endRect.left + endRect.width / 2);
+          const deltaY = (startRect.top + startRect.height / 2) - (endRect.top + endRect.height / 2);
+          const scaleX = startRect.width / endRect.width;
+          const scaleY = startRect.height / endRect.height;
+
+          modalImg.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              modalImg.classList.add("flying-anim");
+              modalImg.style.transition = "";
+              modalImg.style.transform = "translate(0px, 0px) scale(1, 1)";
+              backdrop.classList.add("show-content");
+            });
+          });
+          return;
+        }
+      }
+
+      backdrop.classList.add("show-content");
+    }
+
+    (function renderGallery10() {
+      const gridEl = document.getElementById("gallery10Grid");
+      if (!gridEl) return;
+
+      gallery10Items.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        card.onclick = () => openGallery10Modal(index);
+        card.innerHTML = `
+          <div class="gallery-card-img-wrap">
+            <img src="${item.img}" alt="${item.title}">
+          </div>
+          <h3 class="gallery-card-title">${item.title}</h3>
+          <span class="gallery-card-hint">اضغط لعرض التفاصيل ←</span>
+        `;
+        gridEl.appendChild(card);
+      });
+    })();
+
+    let activeSourceImg = null;
+
+    function openGallery10Modal(index) {
+      const item = gallery10Items[index];
+      if (!item) return;
+
+      const backdrop = document.getElementById("gallery10Modal");
+      const modalImg = document.getElementById("gallery10ModalImg");
+      const titleEl = document.getElementById("gallery10ModalTitle");
+      const descEl = document.getElementById("gallery10ModalDesc");
+      const switchBox = document.getElementById("extraImgSwitch");
+      const btn1 = document.getElementById("btnMainImg");
+      const btn2 = document.getElementById("btnSecondImg");
+
+      const cards = document.querySelectorAll("#gallery10Grid .gallery-card");
+      const sourceImg = cards[index] ? cards[index].querySelector("img") : null;
+      activeSourceImg = sourceImg;
+
+      titleEl.innerText = item.title;
+      descEl.innerText = item.desc;
+
+      if (item.extraImg) {
+        switchBox.style.display = "flex";
+        btn1.classList.add("active");
+        btn2.classList.remove("active");
+        btn1.onclick = () => {
+          modalImg.src = item.img;
+          btn1.classList.add("active");
+          btn2.classList.remove("active");
+        };
+        btn2.onclick = () => {
+          modalImg.src = item.extraImg;
+          btn2.classList.add("active");
+          btn1.classList.remove("active");
+        };
+      } else {
+        switchBox.style.display = "none";
+      }
+
+      backdrop.classList.remove("show-content");
+      modalImg.classList.remove("flying-anim");
+      modalImg.style.transition = "none";
+      modalImg.style.transform = "none";
+
+      modalImg.src = item.img;
+      modalImg.alt = item.title;
+
+      backdrop.classList.add("active");
+
+      if (sourceImg) {
+        const startRect = sourceImg.getBoundingClientRect();
+        const endRect = modalImg.getBoundingClientRect();
+
+        if (startRect.width > 0 && endRect.width > 0) {
+          const deltaX = (startRect.left + startRect.width / 2) - (endRect.left + endRect.width / 2);
+          const deltaY = (startRect.top + startRect.height / 2) - (endRect.top + endRect.height / 2);
+          const scaleX = startRect.width / endRect.width;
+          const scaleY = startRect.height / endRect.height;
+
+          modalImg.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              modalImg.classList.add("flying-anim");
+              modalImg.style.transition = "";
+              modalImg.style.transform = "translate(0px, 0px) scale(1, 1)";
+              backdrop.classList.add("show-content");
+            });
+          });
+          return;
+        }
+      }
+
+      backdrop.classList.add("show-content");
+    }
+
+    function closeGallery10Modal(event) {
+      if (event && event.target.id !== "gallery10Modal" && !event.target.classList.contains("gallery-modal-close")) {
+        return;
+      }
+
+      const backdrop = document.getElementById("gallery10Modal");
+      const modalImg = document.getElementById("gallery10ModalImg");
+      backdrop.classList.remove("show-content");
+
+      if (activeSourceImg && modalImg) {
+        const startRect = activeSourceImg.getBoundingClientRect();
+        const endRect = modalImg.getBoundingClientRect();
+
+        if (startRect.width > 0 && endRect.width > 0) {
+          const deltaX = (startRect.left + startRect.width / 2) - (endRect.left + endRect.width / 2);
+          const deltaY = (startRect.top + startRect.height / 2) - (endRect.top + endRect.height / 2);
+          const scaleX = startRect.width / endRect.width;
+          const scaleY = startRect.height / endRect.height;
+
+          modalImg.classList.add("flying-anim");
+          modalImg.style.transition = "";
+          modalImg.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+
+          setTimeout(() => {
+            backdrop.classList.remove("active");
+            modalImg.style.transform = "none";
+          }, 360);
+          return;
+        }
+      }
+
+      backdrop.classList.remove("active");
+    }
+  </script>
+
+  <script>
+    const pointsData = {
+      1: {
+        title: "الإفريز العلوي: الخراطيش الغُفل",
+        body: "يتألف التصميم الأول القريب من المدخل من خراطيش غُفل من النقوش وفوقها خط عرضه أربعة سنتيمترات مقسم إلى مربعات صغيرة وتحت الخراطيش يوجد خط من رسوم الوريدات."
+      },
+      2: {
+        title: "التصميم الثاني: شريط النصوص وعلامة السماء",
+        body: "يتألف التصميم الثاني من خط عريض به نصوص فضلاً عن شريط من المربعات الصغيرة الهندسية الشكل، وتحت هذه النصوص رسمت علامة السماء الهيروغليفية طويلة نسبياً."
+      },
+      3: {
+        title: "تحليق الإلهة نِخبت",
+        body: "فوق رأس سي آمون تُحلّق الإلهة نِخبت ناشرةً جناحيها كرمز للحماية والصون في العالم الآخر."
+      },
+      4: {
+        title: "صاحب المقبرة: سي آمون",
+        body: "يظهر سي آمون وله شعر أسود اللون وكذا لحية سوداء اللون وجزء من النصف العلوي لجسده غير مغطى كلياً، ويظهر سي آمون خمري اللون تعبيراً عن ملامحه المميزة."
+      },
+      5: {
+        title: "طقس فتح الفم والابن الأكبر",
+        body: "يقف الابن الأكبر لسي آمون ببشرة فاتحة اللون ومرتدياً جلد الفهد وماسكاً في يده اليمنى إحدى أدوات طقس فتح الفم وهي التي كانت تسمى 'الورت حكاو'. وخلف سي آمون يوجد صندوق الأدوات الخاصة بطقس فتح الفم وكذلك تصوير لباب وهمي."
+      }
+    };
+
+    function switchPoint(id) {
+      document.querySelectorAll('.gold-dock-pin').forEach(p => p.classList.remove('active'));
+      const activePin = document.getElementById(`pin-${id}`);
+      if (activePin) activePin.classList.add('active');
+
+      const box = document.getElementById('explainBox');
+      box.style.opacity = '0.3';
+      box.style.transform = 'translateY(4px)';
+
+      setTimeout(() => {
+        document.getElementById('expTitle').innerText = pointsData[id].title;
+        document.getElementById('expBody').innerText = pointsData[id].body;
+        box.style.opacity = '1';
+        box.style.transform = 'translateY(0)';
+      }, 180);
+
+      drawGoldLaser(id);
+    }
+
+    function drawGoldLaser(id) {
+      const stage = document.getElementById('muralStage');
+      const target = document.getElementById(`target-${id}`);
+      const pin = document.getElementById(`pin-${id}`);
+      const path = document.getElementById('goldLaserWire');
+
+      if (!stage || !target || !pin || !path) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const pinRect = pin.getBoundingClientRect();
+
+      const startX = targetRect.left - stageRect.left + (targetRect.width / 2);
+      const startY = targetRect.top - stageRect.top + (targetRect.height / 2);
+
+      const endX = pinRect.right - stageRect.left;
+      const endY = pinRect.top - stageRect.top + (pinRect.height / 2);
+
+      const cpX1 = startX - (startX - endX) * 0.5;
+      const cpY1 = startY;
+      const cpX2 = startX - (startX - endX) * 0.7;
+      const cpY2 = endY;
+
+      path.setAttribute('d', `M ${startX} ${startY} C ${cpX1} ${cpY1}, ${cpX2} ${cpY2}, ${endX} ${endY}`);
+
+      path.style.animation = 'none';
+      path.offsetHeight;
+      path.style.animation = 'drawWire 0.45s ease-out forwards';
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => { switchPoint(1); }, 300);
+    });
+    window.addEventListener('resize', () => {
+      const active = document.querySelector('.gold-dock-pin.active');
+      if (active) {
+        const id = active.id.split('-')[1];
+        drawGoldLaser(id);
+      }
+    });
+  </script>
+</body>
+</html>
