@@ -1058,30 +1058,28 @@
       z-index: 65;
     }
 
-   @media (max-width: 768px) {
+ @media (max-width: 768px) {
   .pins-dock {
-    right: 6px !important;
+    right: 4px !important;
     top: 50% !important;
-    gap: 4px !important;
+    gap: 3px !important;
+    transform: translateY(-50%) scale(0.72) !important;
+    transform-origin: right center !important;
   }
 
   .gold-dock-pin {
-    padding: 3px 7px !important;
-    gap: 4px !important;
+    padding: 3px 8px !important;
+    gap: 5px !important;
     border-radius: 14px !important;
-    background: rgba(11, 19, 37, 0.72) !important;
+    background: rgba(11, 19, 37, 0.78) !important;
   }
 
-  .dock-dot {
-    width: 5px !important;
-    height: 5px !important;
-  }
-
-  .dock-label {
-    font-size: 0.6rem !important;
-    font-weight: 600 !important;
+  .gold-dock-pin:hover,
+  .gold-dock-pin.active {
+    transform: translateX(-4px) !important;
   }
 }
+
 
       .tomb-navbar h1 {
         font-size: 1.05rem;
@@ -1198,6 +1196,7 @@
       .gallery-modal-img {
         max-height: 270px;
       }
+      
   </style>
 </head>
 <body>
