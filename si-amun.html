@@ -1058,13 +1058,30 @@
       z-index: 65;
     }
 
-    /* تحسينات الموبايل فقط دون التأثير على عرض الكمبيوتر */
-    @media (max-width: 768px) {
-      .tomb-navbar {
-        padding: 0.9rem 4%;
-        gap: 0.6rem;
-        flex-wrap: wrap;
-      }
+   @media (max-width: 768px) {
+  .pins-dock {
+    right: 6px !important;
+    top: 50% !important;
+    gap: 4px !important;
+  }
+
+  .gold-dock-pin {
+    padding: 3px 7px !important;
+    gap: 4px !important;
+    border-radius: 14px !important;
+    background: rgba(11, 19, 37, 0.72) !important;
+  }
+
+  .dock-dot {
+    width: 5px !important;
+    height: 5px !important;
+  }
+
+  .dock-label {
+    font-size: 0.6rem !important;
+    font-weight: 600 !important;
+  }
+}
 
       .tomb-navbar h1 {
         font-size: 1.05rem;
@@ -1181,7 +1198,6 @@
       .gallery-modal-img {
         max-height: 270px;
       }
-    }
   </style>
 </head>
 <body>
