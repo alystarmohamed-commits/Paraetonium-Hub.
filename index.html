@@ -414,7 +414,6 @@
       .tombs-archive-grid { grid-template-columns: 1fr !important; }
     }
 
-    /* شاشة عاصفة الرمال */
     .sand-storm-screen {
       position: fixed;
       top: 0;
@@ -448,7 +447,6 @@
       100% { transform: scale(1.15) rotate(1deg); }
     }
 
-    /* شاشة عرض المقبرة المستقلة */
     .tomb-fullscreen-view {
       position: fixed;
       top: 0;
@@ -595,7 +593,7 @@
           <span class="era-badge">العصر الروماني</span>
           <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
         </div>
-        <div class="tomb-archive-card" style="background-image: url('crocodile.JPEG ');">
+        <div class="tomb-archive-card" style="background-image: url('crocodile.JPEG');">
           <h4>مقبرة التمساح</h4>
           <span class="era-badge">الأسرة 26</span>
           <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
@@ -603,23 +601,19 @@
       </div>
     </div>
 
-    <!-- صف المعالم التراثية بالصور -->
     <div style="max-width: 1050px; width: 100%; margin: 3rem auto 2rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; direction: rtl;">
-      <!-- 1. معبد آمون (الوحي بأغورمي) -->
       <div class="tomb-archive-card" style="width: 240px; background-image: url('amun.JPEG');">
         <h4>معبد آمون</h4>
         <span class="era-badge">معبد الوحي والتنبؤات</span>
         <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
       </div>
 
-      <!-- 2. معبد أم عبيدة -->
       <div class="tomb-archive-card" style="width: 240px; background-image: url('umm-ubayda.JPEG');">
         <h4>معبد أم عبيدة</h4>
         <span class="era-badge">المعبد الثاني لآمون</span>
         <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
       </div>
 
-      <!-- 3. قلعة شالي -->
       <div class="tomb-archive-card" style="width: 240px; background-image: url('shali.JPG');">
         <h4>قلعة شالي</h4>
         <span class="era-badge">المدينة القديمة</span>
@@ -831,12 +825,10 @@
     }
   </script>
 
-  <!-- طبقة عاصفة الرمال الذهبية -->
   <div id="sandStormOverlay" class="sand-storm-screen">
     <div class="sand-cloud"></div>
   </div>
 
-  <!-- صفحة مقبرة سي آمون (مخفية بشكل افتراضي) -->
   <div id="siAmunView" class="tomb-fullscreen-view" style="display: none;">
     <header class="tomb-view-header">
       <button class="btn-archive-back" onclick="switchBackToArchive()">
