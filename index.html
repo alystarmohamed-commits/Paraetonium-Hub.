@@ -414,6 +414,65 @@
       .tombs-archive-grid { grid-template-columns: 1fr !important; }
     }
 
+    @media (max-width: 768px) {
+      html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+
+      .navbar {
+        padding: 0.9rem 1rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .nav-links li a {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.9rem;
+      }
+
+      .hero-logo {
+        width: 180px;
+        height: 180px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      #siwa {
+        background-attachment: scroll !important;
+        padding: 2.5rem 4% 4rem !important;
+      }
+
+      .tomb-details {
+        transform: none !important;
+        align-items: center;
+        text-align: center;
+      }
+
+      .matterport-frame-wrapper {
+        height: 240px !important;
+      }
+
+      .tombs-archive-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .tomb-archive-card {
+        width: 100% !important;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+    }
+
     .sand-storm-screen {
       position: fixed;
       top: 0;
@@ -614,7 +673,7 @@
         <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
       </div>
 
-      <div class="tomb-archive-card" style="width: 240px; background-image: url('shali.png');">
+      <div class="tomb-archive-card" style="width: 240px; background-image: url('shali.jpg');">
         <h4>قلعة شالي</h4>
         <span class="era-badge">المدينة القديمة</span>
         <a href="#" class="btn-archive-explore">استكشف التاريخ</a>
