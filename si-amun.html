@@ -1615,7 +1615,8 @@
       <div class="vault-selector-bar">
         <button type="button" class="vault-selector-btn active" onclick="selectVaultChapter(0, this)">1. حالة الحفظ والخطوط الخمسة</button>
         <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(1, this)">2. الصقور والعقبان والوريدات</button>
-        <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(2, this)">3. قوارب الشمس (الساعة الأولى)</button>
+        <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(2, this)">3. نوت معبودة السماء</button>
+        <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(3, this)">4. قوارب الشمس (الساعة الأولى)</button>
       </div>
     </div>
   </section>
@@ -1774,7 +1775,15 @@
         bands: []
       },
       {
-        tag: "الفصل 03 • رحلة الشروق",
+        tag: "الفصل 03 • زخرفة السقف قرب المدخل",
+        img: "",
+        title: "نوت معبودة السماء — زخرفة السقف قرب المدخل",
+        modalTitle: "السقف: نوت معبودة السماء وزخرفة السقف قرب المدخل",
+        text: "أما بالقرب من المدخل فإن زخرفة السقف تتكون مما يلي: إلى الأمام يوجد خط أفقي من الكتابات، وفي المنتصف صوّرت نوت ربة السماء ولون جسمها باللون البني الفاتح أما وجهها فقد تهشم عند الكشف عن المقبرة، وعلى رأسها المتجه تجاه الدخول نجد علامة السماء الهيروغليفية مزينة بالنجوم. وتحت قدميها رسم رمز الأرض ملون بالأصفر الذي تتخلله نقاط سوداء ممثلاً للرمال المختلطة بالحصى، وتخرج الشمس المجنحة من الجزء الأوسط، وإلى يمينها ويسارها نجد السماء الزرقاء مرصعة بالنجوم صفراء اللون، وعلى كل جانب صوّرت ثلاثة قوارب سابحة فوق المياه.",
+        bands: []
+      },
+      {
+        tag: "الفصل 04 • رحلة الشروق",
         img: "ceiling-boat.png",
         title: "قوارب إله الشمس — الساعة الأولى من الشروق",
         modalTitle: "السقف: قوارب إله الشمس — الساعة الأولى من الشروق",
@@ -1973,11 +1982,22 @@
       if (btnEl) btnEl.classList.add("active");
 
       const narrativeBox = document.querySelector(".vault-narrative-box");
+      const jewelBox = document.querySelector(".vault-jewel-box");
       const imgEl = document.getElementById("vaultActiveImg");
       const tagEl = document.getElementById("vaultChapterTag");
       const headingEl = document.getElementById("vaultChapterHeading");
       const textEl = document.getElementById("vaultChapterText");
       const bandsBox = document.getElementById("vaultBandsBox");
+
+      if (jewelBox && narrativeBox) {
+        if (!chapter.img) {
+          jewelBox.style.display = "none";
+          narrativeBox.style.gridColumn = "1 / -1";
+        } else {
+          jewelBox.style.display = "";
+          narrativeBox.style.gridColumn = "";
+        }
+      }
 
       const applyChapterContent = () => {
         if (tagEl) tagEl.innerText = chapter.tag;
@@ -2012,7 +2032,7 @@
         applyChapterContent();
       }
 
-      if (imgEl && imgEl.getAttribute("src") !== chapter.img) {
+      if (chapter.img && imgEl && imgEl.getAttribute("src") !== chapter.img) {
         imgEl.style.opacity = "0.25";
         setTimeout(() => {
           imgEl.src = chapter.img;
@@ -2029,7 +2049,7 @@
 
     function openVaultModal() {
       const chapter = vaultChapters[currentVaultIndex];
-      if (!chapter) return;
+      if (!chapter || !chapter.img) return;
 
       const backdrop = document.getElementById("gallery10Modal");
       const modalImg = document.getElementById("gallery10ModalImg");
