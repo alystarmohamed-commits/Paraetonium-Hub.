@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقبرة نبر با تحوت | العرض التفاعلي ثلاثي الأبعاد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold-light: #fff3c4;
+      --gold-bright: #ffd666;
+      --gold-main: #e5a93c;
+      --text-main: #f8e8c1;
+      --text-muted: #dec58d;
+      --border-gold: rgba(255, 214, 102, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(4, 7, 15, 0.35) 0%, rgba(4, 7, 15, 0.22) 50%, rgba(3, 5, 11, 0.55) 100%),
+        url('niper-bg.jpg') center / cover fixed no-repeat;
+      background-color: #04070f;
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* شريط علوي شفاف */
+    .showroom-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.95rem 6%;
+      background: rgba(4, 7, 15, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 214, 102, 0.22);
+    }
+
+    .nav-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 12px var(--gold-bright);
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .nav-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .btn-home {
+      text-decoration: none;
+      color: #080b12;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.48rem 1.3rem;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff1b8 0%, #e5a93c 55%, #b87e1b 100%);
+      border: 1px solid #fff5cc;
+      box-shadow: 0 4px 18px rgba(229, 169, 60, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(255, 214, 102, 0.65);
+    }
+
+    /* =========================================
+       مسرح العرض الرئيسي (الكلام فقط بدون إضاءة أو حلقات)
+       ========================================= */
+    .showroom-hero {
+      position: relative;
+      z-index: 2;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 4% 3rem;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .showroom-header {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .showroom-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      padding: 0.28rem 1rem;
+      border-radius: 999px;
+      background: rgba(6, 10, 20, 0.45);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 214, 102, 0.38);
+      margin-bottom: 0.55rem;
+    }
+
+    .showroom-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.2;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe699 48%, #d49626 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+
+    .showroom-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .pedestal-stage {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .showcase-viewport {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      border-radius: 22px;
+      padding: 6px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 240, 185, 0.85) 0%,
+        rgba(229, 169, 60, 0.45) 45%,
+        rgba(255, 214, 102, 0.75) 100%
+      );
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8);
+      z-index: 4;
+    }
+
+    .showcase-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      overflow: hidden;
+      background: rgba(4, 7, 14, 0.65);
+    }
+
+    .showcase-inner iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .viewport-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 6;
+      background: rgba(5, 9, 18, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 214, 102, 0.45);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .quick-specs-bar {
+      position: relative;
+      z-index: 4;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .spec-chip {
+      background: rgba(6, 10, 20, 0.45);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 214, 102, 0.35);
+      color: var(--gold-light);
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       قسم استكشاف تفاصيل المقبرة (زجاج شفاف)
+       ========================================= */
+    .details-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.5rem 4% 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .identity-card {
+      background: rgba(6, 10, 20, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 2rem 2.2rem;
+      display: grid;
+      grid-template-columns: 1.5fr 0.75fr;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .identity-card h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 0.8rem;
+    }
+
+    .identity-card p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-main);
+      text-align: justify;
+      margin-bottom: 1.1rem;
+    }
+
+    .titles-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .title-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff2c6;
+      background: rgba(229, 169, 60, 0.14);
+      border: 1px solid rgba(255, 214, 102, 0.35);
+      padding: 0.32rem 0.85rem;
+      border-radius: 10px;
+    }
+
+    .glyph-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .glyph-box {
+      width: 100%;
+      background: rgba(5, 8, 16, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 214, 102, 0.4);
+      border-radius: 16px;
+      padding: 0.65rem 0.9rem;
+      text-align: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glyph-box:hover {
+      border-color: rgba(255, 236, 179, 0.72);
+      box-shadow: 0 0 22px rgba(255, 214, 102, 0.24);
+    }
+
+    .glyph-box img {
+      width: 100%;
+      max-height: 105px;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.42)) brightness(1.08) contrast(1.05);
+      animation: glyphShimmer 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes glyphShimmer {
+      0% {
+        filter: drop-shadow(0 0 8px rgba(255, 214, 102, 0.32)) brightness(1.03);
+      }
+      100% {
+        filter: drop-shadow(0 0 18px rgba(255, 238, 179, 0.65)) brightness(1.15);
+      }
+    }
+
+    .glyph-caption {
+      display: inline-block;
+      text-align: center;
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #ffe89e;
+      text-shadow:
+        0 0 12px rgba(255, 224, 130, 0.7),
+        0 0 24px rgba(229, 169, 60, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.85);
+      animation: captionGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes captionGlow {
+      0% {
+        color: #ffd666;
+        text-shadow:
+          0 0 8px rgba(255, 214, 102, 0.45),
+          0 2px 8px rgba(0, 0, 0, 0.85);
+      }
+      100% {
+        color: #fffbe6;
+        text-shadow:
+          0 0 16px rgba(255, 240, 179, 0.85),
+          0 0 28px rgba(229, 169, 60, 0.55),
+          0 2px 8px rgba(0, 0, 0, 0.85);
+      }
+    }
+
+    .zones-section-title {
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .zones-section-title h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .zones-section-title p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      align-items: start;
+    }
+
+    .zone-card {
+      position: relative;
+      background: rgba(6, 10, 20, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 214, 102, 0.28);
+      border-radius: 20px;
+      padding: 1.6rem 1.7rem;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.32s ease,
+        background 0.32s ease,
+        padding 0.32s ease;
+      overflow: hidden;
+    }
+
+    .zone-card.expanded {
+      grid-column: 1 / -1;
+      padding: 2.1rem 2.3rem;
+      background: rgba(8, 13, 26, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.78), 0 0 28px rgba(229, 169, 60, 0.22);
+      transform: scale(1.01);
+      z-index: 5;
+    }
+
+    .zone-card.expanded h3 {
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 0.7rem;
+    }
+
+    .zone-card.expanded p {
+      font-size: 1.06rem;
+      line-height: 2.02;
+      color: #fff7dc;
+    }
+
+    .zone-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+    }
+
+    .zone-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      background: rgba(229, 169, 60, 0.16);
+      border: 1px solid rgba(255, 214, 102, 0.35);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .zone-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+    }
+
+    .zone-card p {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    @media (max-width: 900px) {
+      .identity-card {
+        grid-template-columns: 1fr;
+      }
+      .zones-grid {
+        grid-template-columns: 1fr;
+      }
+      .showcase-viewport {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .showroom-nav {
+        padding: 0.8rem 4%;
+      }
+      .nav-title {
+        font-size: 0.96rem;
+      }
+      .showroom-title {
+        font-size: 1.85rem;
+      }
+      .showcase-viewport {
+        height: 270px;
+        border-radius: 16px;
+      }
+      .identity-card,
+      .zone-card {
+        padding: 1.3rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="dustCanvas"></canvas>
+
+  <header class="showroom-nav">
+    <div class="nav-title-group">
+      <span class="nav-live-dot"></span>
+      <span class="nav-title">Paraetonium Hub • صالة العرض ثلاثية الأبعاد</span>
+    </div>
+    <a href="index.html" class="btn-home">← العودة للرئيسية</a>
+  </header>
+
+  <section class="showroom-hero">
+    <div class="showroom-header">
+      <span class="showroom-kicker">جبل الموتى • واحة سيوة • الأسرة الـ 26</span>
+      <h1 class="showroom-title">مقبرة نِبر با تحوت (3D)</h1>
+      <p class="showroom-sub">تجول داخل أقدم مقبرة مكتشفة في سيوة بنموذج ثلاثي الأبعاد عالي الدقة</p>
+    </div>
+
+    <div class="pedestal-stage">
+      <div class="showcase-viewport">
+        <div class="showcase-inner">
+          <span class="viewport-badge">360° Interactive Model</span>
+          <!-- استبدل الرابط هنا برابط نموذج Matterport الخاص بمقبرة نبر با تحوت -->
+          <iframe
+            src="https://my.matterport.com/show/?m=RG62ebstYxo&play=1"
+            allowfullscreen
+            allow="autoplay; fullscreen; web-share; xr-spatial-tracking;">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-specs-bar">
+      <span class="spec-chip">المعنى: الذي ينتمي إلى بيت تحوت</span>
+      <span class="spec-chip">كاهن أوزيريس وكاتب الوثائق المقدسة</span>
+      <span class="spec-chip">حجرة الدفن: ١.٧٥ م × أقل من ٢ م</span>
+    </div>
+  </section>
+
+  <main class="details-wrapper">
+    <section class="identity-card">
+      <div>
+        <h2>هوية صاحب المقبرة وسياقها التاريخي</h2>
+        <p>
+          تُعد مقبرة <strong>«نبر با تحوت»</strong> من أكبر مقابر جبل الموتى وأقدم مقبرة كُشف عنها في واحة سيوة حتى الآن، ويرجح رجوعها إلى عصر <strong>الأسرة السادسة والعشرين</strong>. واللافت فيها أنه لا يرد اسم الإله آمون على جدرانها مطلقاً رغم كونه الإله الرئيسي في الواحة آنذاك، بينما تدل ألقاب صاحبها — ومقارنتها بنقوش معبد الوحي المرتبطة بالملك أحمس الثاني — على وجود معبد وكهنة لعبادة <strong>أوزيريس</strong> في الواحة في تلك الفترة. وقد كان والده يُدعى <strong>«نسي»</strong> ويحمل نفس الألقاب، ووالدته تُدعى <strong>«نستيت»</strong>.
+        </p>
+        <div class="titles-wrap">
+          <span class="title-badge">كاهن أوزيريس</span>
+          <span class="title-badge">كاتب الوثائق المقدسة</span>
+          <span class="title-badge">كاهن مطهر</span>
+          <span class="title-badge">العظيم في مدينته</span>
+          <span class="title-badge">تابع الإله</span>
+          <span class="title-badge">الرجل الممتاز</span>
+          <span class="title-badge">المستقيم</span>
+        </div>
+      </div>
+
+      <div class="glyph-wrapper">
+        <div class="glyph-box">
+          <img src="niper-glyphs.png" alt="الاسم الهيروغليفي لنبر با تحوت" />
+        </div>
+        <span class="glyph-caption">النقش الهيروغليفي لاسم «نبر با تحوت»</span>
+      </div>
+    </section>
+
+    <div class="zones-section-title">
+      <h2>دليل الاستكشاف داخل المقبرة</h2>
+      <p>ما ستشاهده أثناء تجولك في الفناء وحجرة الدفن والجدران الثلاثة</p>
+    </div>
+
+    <section class="zones-grid">
+      <article class="zone-card" onclick="toggleZoneCard(this)">
+        <div class="zone-top">
+          <span class="zone-tag">01 • التخطيط والتابوت</span>
+        </div>
+        <h3>الفناء والحجرات الست وحجرة الدفن</h3>
+        <p>
+          تضم المقبرة فناءً مخرباً في الوقت الحالي وست حجرات صغيرة (ثلاث على كل جانب من جانبي الفناء) تُركت جدرانها بدون نقوش، وتنتهي بحجرة الدفن الصغيرة التي يبلغ عرضها ١.٧٥ متراً ويقل طولها عن المترين بقليل وتغطيها نقوش ورسومات على الصخر باللون الأحمر. وكانت مومياء صاحب المقبرة موضوعة في تابوت منحوت في أرضية الحجرة، أما غطاؤه المفقود فكان لوحاً حجرياً يرتكز على نتوء يشبه الإفريز حول قمة التابوت.
+        </p>
+      </article>
+
+      <article class="zone-card" onclick="toggleZoneCard(this)">
+        <div class="zone-top">
+          <span class="zone-tag">02 • الجدار المواجه للمدخل</span>
+        </div>
+        <h3>التعبد لأوزيريس وحتحور ومائدة القرابين</h3>
+        <p>
+          يظهر نبر با تحوت حليق الرأس بقلادة ومئزر يعلوه جلد فهد وصندل متعبداً للإله أوزيريس الجالس على مقعد وتقف خلفه الإلهة حتحور (بجسم امرأة ورأس بقرة متوجة بقرنين يحتضنان قرص الشمس تعلوه ريشتان). وأمام أوزيريس مائدة قرابين قاعدتها بهيئة زهرة اللوتس بريشتين تعلوها ستة أرغفة خبز وغزال وأوزتان وخيارة، مع إناءين للنبيذ متدليين من طرفها وإناءين تحتها.
+        </p>
+      </article>
+
+      <article class="zone-card" onclick="toggleZoneCard(this)">
+        <div class="zone-top">
+          <span class="zone-tag">03 • الجدار الأيمن</span>
+        </div>
+        <h3>الصولجان وصناديق الملابس الأربعة</h3>
+        <p>
+          على الجدار الأيمن لحجرة الدفن يقف صاحب المقبرة وذراعاه مرفوعتان إلى أعلى ممسكاً صولجاناً بإحدى يديه، وأمامه أربعة صناديق (الواحد فوق الآخر) كان يُحفظ بداخلها بعض الملابس الجنائزية.
+        </p>
+      </article>
+
+      <article class="zone-card" onclick="toggleZoneCard(this)">
+        <div class="zone-top">
+          <span class="zone-tag">04 • الجدار الأيسر</span>
+        </div>
+        <h3>نشيد تحوت وطقس «سحب الثيران الأربعة»</h3>
+        <p>
+          على الجدار إلى اليسار من المدخل وخلف الإلهة حتحور يوجد نص مطول يمثل نشيداً موجهاً للإله تحوت، وعلى يسار الجدار يقف نبر با تحوت ممسكاً في إحدى يديه بحبال مربوط في نهايتها أربعة عجول بينما يمسك بسوط في اليد الأخرى، في الطقس المعروف باسم «سحب الثيران الأربعة» (أحمر، أبيض، أسود، ومنقط).
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    function toggleZoneCard(card) {
+      const isExpanded = card.classList.contains('expanded');
+      document.querySelectorAll('.zone-card.expanded').forEach(item => {
+        item.classList.remove('expanded');
+      });
+
+      if (!isExpanded) {
+        card.classList.add('expanded');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    const canvas = document.getElementById('dustCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeDust() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeDust);
+    resizeDust();
+
+    for (let i = 0; i < 48; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.5,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        alpha: Math.random() * 0.55 + 0.15
+      });
+    }
+
+    function animateDust() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 224, 130, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateDust);
+    }
+    animateDust();
+  </script>
+</body>
+</html>
