@@ -345,6 +345,134 @@
       border-color: var(--gold-bright);
       color: #fff;
     }
+    /* ===== تحسينات شاشة التليفون ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem 0.75rem 2.5rem;
+        background-attachment: scroll; /* مهم جداً عشان الخلفية متتهزش أو تقص على التليفون */
+      }
+
+      /* الشريط العلوي */
+      .top-nav {
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 1rem;
+        justify-content: center;
+        text-align: center;
+        gap: 0.6rem;
+      }
+      .top-nav-title {
+        font-size: 0.85rem;
+        width: 100%;
+      }
+      .top-nav-actions {
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-btn-primary,
+      .nav-btn-ghost {
+        padding: 0.4rem 0.85rem;
+        font-size: 0.78rem;
+        flex: 1;
+        text-align: center;
+      }
+
+      /* الهيدر */
+      .header {
+        padding: 0.9rem 0.85rem;
+        margin-bottom: 1.2rem;
+        border-radius: 14px;
+      }
+      .header h1 {
+        font-size: 1.25rem;
+        line-height: 1.45;
+      }
+      .header p {
+        font-size: 0.8rem;
+      }
+      .toolbar {
+        gap: 0.45rem;
+      }
+      .tool-btn {
+        font-size: 0.74rem;
+        padding: 0.38rem 0.7rem;
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      /* صورة المقبرة والنقاط */
+      .stage-grid {
+        gap: 1.1rem;
+        margin-bottom: 1.4rem;
+      }
+      .scene-container {
+        border-radius: 14px;
+      }
+      .hotspot {
+        width: 24px;
+        height: 24px;
+        font-size: 0.68rem;
+      }
+      .click-hint {
+        font-size: 0.68rem;
+        padding: 0.22rem 0.65rem;
+        bottom: 8px;
+        white-space: nowrap;
+      }
+
+      /* كارت الشرح العلوي (1-5) */
+      .info-panel {
+        padding: 1.1rem 1rem;
+        border-radius: 16px;
+        min-height: auto;
+      }
+      .info-panel h2 {
+        font-size: 1.1rem;
+      }
+      .info-panel p {
+        font-size: 0.86rem;
+        line-height: 1.8;
+      }
+      .quick-buttons {
+        gap: 0.4rem;
+        margin-top: 1rem;
+      }
+      .chip-btn {
+        font-size: 0.76rem;
+        padding: 0.38rem 0.65rem;
+        flex: 1 1 calc(50% - 0.4rem); /* زرارين في كل صف */
+        text-align: center;
+      }
+
+      /* كارت شرح الكتاب اللي تحت */
+      .book-card {
+        padding: 1.15rem 1rem;
+        border-radius: 16px;
+      }
+      .book-header h3 {
+        font-size: 1rem;
+      }
+      .book-steps {
+        gap: 0.65rem;
+      }
+      .book-steps li {
+        font-size: 0.83rem;
+        line-height: 1.75;
+        padding: 0.65rem 0.8rem;
+      }
+
+      /* نافذة التكبير */
+      .lightbox-modal {
+        padding: 0.75rem;
+      }
+      .lightbox-header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+      }
+      .lightbox-content img {
+        max-height: 68vh;
+      }
+    }
   </style>
 </head>
 <body>
