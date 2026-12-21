@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خريطة تفاعلية • مقبرة مسو - إيزيس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold-light: #f7e4b5;
+      --gold-bright: #f0d79c;
+      --gold-main: #d4b475;
+      --text-main: #eee6d6;
+      --text-muted: #c9bc9f;
+      --panel-bg: linear-gradient(
+        145deg,
+        rgba(212, 180, 117, 0.14) 0%,
+        rgba(12, 16, 26, 0.58) 45%,
+        rgba(212, 180, 117, 0.09) 100%
+      );
+      --border-gold: rgba(240, 215, 156, 0.52);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 2.6rem 6% 4rem;
+      background-color: #050811;
+      background-image: url('misu-bg.jpeg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .page-wrap { max-width: 1120px; margin: 0 auto; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1.05rem 1.4rem;
+      border-radius: 18px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 0%, #f5dfb0 60%, #c9a156 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+    .toolbar { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: #e6dfd1;
+      border: 1px solid rgba(240, 215, 156, 0.32);
+      padding: 0.4rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tool-btn:hover {
+      background: rgba(212, 180, 117, 0.14);
+      border-color: rgba(240, 215, 156, 0.72);
+      color: #fff;
+    }
+    .tool-btn.active {
+      background: rgba(212, 180, 117, 0.22);
+      border-color: var(--gold-bright);
+      color: var(--gold-light);
+    }
+
+    /* الكارت العلوي (1 - 5) */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 2.2rem;
+    }
+
+    .scene-container {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      background: rgba(6, 9, 18, 0.85);
+      cursor: zoom-in;
+    }
+    .scene-container img { width: 100%; height: auto; display: block; user-select: none; }
+
+    /* النقاط التفاعلية الشفافة على المقبرة */
+    .hotspot {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(240, 215, 156, 0.08);
+      border: 1.5px solid rgba(240, 215, 156, 0.72);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      transition: all 0.22s ease;
+      z-index: 5;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+    .hotspot::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 215, 156, 0.35);
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .hotspot:hover,
+    .hotspot.active {
+      background: rgba(212, 180, 117, 0.32);
+      color: #fff;
+      border-color: #fff3d1;
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+    .scene-container.clean-mode .hotspot { opacity: 0; pointer-events: none; }
+
+    .click-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(8, 13, 26, 0.82);
+      border: 1px solid rgba(240, 215, 156, 0.38);
+      padding: 0.3rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--gold-bright);
+      pointer-events: none;
+      backdrop-filter: blur(5px);
+    }
+
+    .info-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 1.55rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(240, 215, 156, 0.14);
+      min-height: 300px;
+    }
+
+    .info-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(212, 180, 117, 0.14);
+      border: 1px solid rgba(240, 215, 156, 0.38);
+      padding: 0.22rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .info-panel h2 { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 0.65rem; }
+    .info-panel p { font-size: 0.92rem; line-height: 1.9; color: var(--text-main); text-align: justify; }
+
+    .quick-buttons {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: #e6dfd1;
+      border: 1px solid rgba(240, 215, 156, 0.28);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .chip-btn:hover {
+      background: rgba(212, 180, 117, 0.14);
+      border-color: rgba(240, 215, 156, 0.72);
+      color: #fff;
+    }
+    .chip-btn.active {
+      background: rgba(212, 180, 117, 0.2);
+      border-color: var(--gold-bright);
+      color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px rgba(240, 215, 156, 0.35);
+    }
+
+    /* الكارت السفلي: شرح الكتاب غير المكرر في كارت جولدن شفاف واحد */
+    .book-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 1.6rem 1.85rem;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(240, 215, 156, 0.14);
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      border-bottom: 1px solid rgba(240, 215, 156, 0.34);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .book-header h3 { font-size: 1.15rem; font-weight: 800; color: var(--gold-light); }
+    .book-header span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .book-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .book-steps li {
+      position: relative;
+      padding: 0.75rem 1.05rem 0.75rem 0.9rem;
+      border-right: 3px solid var(--gold-bright);
+      background: rgba(8, 12, 22, 0.42);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--text-main);
+      text-align: justify;
+    }
+    .book-steps strong { color: var(--gold-bright); }
+
+    /* نافذة التكبير */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-inner { width: 100%; max-width: 1080px; }
+    .lightbox-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+    .lightbox-content {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-main);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+    }
+    .lightbox-content img { width: 100%; max-height: 76vh; object-fit: contain; display: block; }
+    .lightbox-content.clean-hotspots .hotspot { opacity: 0; pointer-events: none; }
+
+    @media (max-width: 960px) {
+      body { padding: 1.5rem 5% 3rem; }
+      .stage-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+  .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1.25rem;
+      border-radius: 14px;
+      background: rgba(8, 12, 22, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .top-nav-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .top-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .nav-btn-primary {
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 55%, #c98e28 100%);
+      color: #0b0f19;
+      border: 1px solid #ffe8a3;
+      padding: 0.45rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(229, 179, 82, 0.35);
+    }
+    .nav-btn-ghost {
+      background: rgba(240, 215, 156, 0.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(240, 215, 156, 0.5);
+      padding: 0.45rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-btn-ghost:hover {
+      background: rgba(240, 215, 156, 0.24);
+      border-color: var(--gold-bright);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <nav class="top-nav">
+      <div class="top-nav-title">Paraetonium Hub • مقبرة مسو - إيزيس</div>
+      <div class="top-nav-actions">
+        <a href="index.html#siwa" class="nav-btn-primary">← العودة لسيوة</a>
+        <a href="index.html" class="nav-btn-ghost">الرئيسية</a>
+      </div>
+    </nav>
+    <div class="header">
+      <h1>مقبرة مسو - إيزيس • جبل الموتى (سيوة)</h1>
+      <p>اضغط على أي نقطة على الصورة لعرض شرح المنظر، أو اضغط للتكبير</p>
+      <div class="toolbar">
+        <button type="button" class="tool-btn" id="toggleBordersBtn" onclick="toggleCleanMode()">إخفاء النقاط (صورة صافية)</button>
+        <button type="button" class="tool-btn" onclick="openLightbox()">🔍 تكبير واستكشاف</button>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="scene-container" id="sceneBox" onclick="openLightbox()">
+        <img src="mesu-isis-scene.jpeg" alt="مقبرة مسو - إيزيس" />
+        <button type="button" class="hotspot" data-spot="cobra" style="top: 22%; left: 49%;" onclick="showSpot('cobra', event)">1</button>
+        <button type="button" class="hotspot" data-spot="lintel" style="top: 39%; left: 47%;" onclick="showSpot('lintel', event)">2</button>
+        <button type="button" class="hotspot" data-spot="chamber" style="top: 66%; left: 49%;" onclick="showSpot('chamber', event)">3</button>
+        <button type="button" class="hotspot active" data-spot="isis" style="top: 40%; left: 16%;" onclick="showSpot('isis', event)">4</button>
+        <button type="button" class="hotspot" data-spot="osiris" style="top: 40%; left: 86%;" onclick="showSpot('osiris', event)">5</button>
+        <div class="click-hint">🔍 اضغط لتكبير الصورة وملء الشاشة</div>
+      </div>
+
+      <aside class="info-panel">
+        <span class="info-badge" id="spotTag">04 • المناظر الجنائزية</span>
+        <h2 id="spotTitle">إيزيس في مواجهة أوزيريس</h2>
+        <p id="spotDesc">
+          على يسار المدخل تظهر المعبودة إيزيس في مواجهة الإله أوزيريس، وتشير النصوص إلى أن زوجة صاحب المقبرة هي «مسو - إيزيس»، بينما أُتلف اسم الزوج جزئياً بحيث لا يمكن قراءته على وجه التأكيد.
+        </p>
+
+        <div class="quick-buttons">
+          <button type="button" class="chip-btn" data-spot="cobra" onclick="showSpot('cobra')">1 • الكوبرا والكورنيش</button>
+          <button type="button" class="chip-btn" data-spot="lintel" onclick="showSpot('lintel')">2 • أعلى المدخل</button>
+          <button type="button" class="chip-btn" data-spot="chamber" onclick="showSpot('chamber')">3 • حجرة الدفن</button>
+          <button type="button" class="chip-btn active" data-spot="isis" onclick="showSpot('isis')">4 • إيزيس</button>
+          <button type="button" class="chip-btn" data-spot="osiris" onclick="showSpot('osiris')">5 • أوزيريس والنصوص</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="book-card">
+      <div class="book-header">
+        <h3>شرح الكتاب (المعلومات التكميلية غير المكررة)</h3>
+        <span>أكتوبر 1940 • القرن 4–2 ق.م</span>
+      </div>
+      <ol class="book-steps">
+        <li><strong>السياق الجنائزي للمومياوات:</strong> صاحبت المومياوات تمائم وخرز، ووضعت مومياءان داخل تابوتين من الجص المموه بالذهب.</li>
+        <li><strong>الموقع والاتجاه:</strong> تقع المقبرة في منتصف منحدر التل على بُعد نحو 20 مترًا شرق مقبرة سي - آمون، وتتجه فتحتها نحو الشمال مع ميل خفيف نحو الشرق.</li>
+        <li><strong>حالة عدم الاكتمال والعمارة:</strong> لم يكتمل العمل بها (لم تُكسَ بعض الجدران بالجص ولم تُرسم مناظرها)، وشُيّد المدخل من طبقات حجرية على هيئة كورنيش؛ أما الجدار المواجه للمدخل فكان عليه ولو جزئيًا بعض الرسوم، وأرضية الحجرة الأولى أكثر انخفاضًا وتُبلَغ بدرجات منحوتة في الصخر.</li>
+        <li><strong>الاستخدام الروماني:</strong> فُتحت في العصر الروماني ونُحتت فجوات جانبية للدفن، وكان عدد منها سليمًا عند الكشف.</li>
+        <li><strong>حالة الحفظ والكتابة:</strong> احتفظت الألوان برونقها رغم تعرض بعض النصوص الهيروغليفية لتلف جزئي، كما تعذّر تأكيد قراءة اسم الزوج.</li>
+        <li><strong>المدلول الجغرافي لـ«ثات» والتأريخ:</strong> يُرجّح بقوة أن «ثات» اسم قديم لسيوة أو لموضع قريب منها (وظهر في معبد أم عبيدة ومقبرة سي - آمون)، وتُؤرخ المقبرة بين القرنين الرابع والثاني قبل الميلاد في معاصرة نسبية لمقبرة سي - آمون.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-header">
+        <strong style="color: var(--gold-bright);">🔍 عرض مكبّر • مقبرة مسو - إيزيس</strong>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" class="tool-btn" id="modalHotspotsBtn" onclick="toggleModalHotspots()">إظهار الأرقام</button>
+          <button type="button" class="tool-btn" onclick="closeLightbox()">إغلاق ×</button>
+        </div>
+      </div>
+      <div class="lightbox-content clean-hotspots" id="lightboxContent">
+        <img src="mesu-isis-scene.jpeg" alt="مقبرة مسو - إيزيس مكبرة" />
+        <button type="button" class="hotspot" data-spot="cobra" style="top: 25%; left: 49%;" onclick="showSpot('cobra', event)">1</button>
+        <button type="button" class="hotspot" data-spot="lintel" style="top: 40%; left: 49%;" onclick="showSpot('lintel', event)">2</button>
+        <button type="button" class="hotspot" data-spot="chamber" style="top: 66%; left: 49%;" onclick="showSpot('chamber', event)">3</button>
+        <button type="button" class="hotspot active" data-spot="isis" style="top: 60%; left: 13%;" onclick="showSpot('isis', event)">4</button>
+        <button type="button" class="hotspot" data-spot="osiris" style="top: 60%; left: 86%;" onclick="showSpot('osiris', event)">5</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const spotsData = {
+      cobra: {
+        tag: '01 • الكورنيش والصل المصري',
+        title: 'واحد وعشرون ثعبان كوبرا (الصل المصري)',
+        desc: 'فوق كورنيش المدخل المزخرف نجد 21 ثعبان كوبرا (الصل المصري رمز السيادة) منقوشة وملونة بالأحمر والأزرق، وعلى رأس كل منها نقش قرص الشمس.'
+      },
+      lintel: {
+        tag: '02 • أعلى المدخل',
+        title: 'قرصا الشمس المجنحان والقرص المعدني',
+        desc: 'يوجد في أعلى المدخل قرصان مجنحان للشمس، وفوق الموضع الذي به قرص الشمس المجنح كان هناك قرص معدني — سواء من الذهب أو البرونز مغطى بقشرة من الذهب ومثبت في الحجر بمسامير معدنية.'
+      },
+      chamber: {
+        tag: '03 • التخطيط وحجرة الدفن',
+        title: 'حجرة الدفن وحالة الكشف',
+        desc: 'داخل المقبرة التي اكتُشفت في أكتوبر 1940 عُثر مع المومياوات على تمائم وخرز، وكانت مومياءان داخل تابوتين من الجص المموه بالذهب.'
+      },
+      isis: {
+        tag: '04 • المناظر الجنائزية',
+        title: 'إيزيس في مواجهة أوزيريس',
+        desc: 'على يسار المدخل تظهر المعبودة إيزيس في مواجهة الإله أوزيريس، وتشير النصوص إلى أن زوجة صاحب المقبرة هي «مسو - إيزيس»، بينما أُتلف اسم الزوج جزئياً بحيث لا يمكن قراءته على وجه التأكيد.'
+      },
+      osiris: {
+        tag: '05 • المناظر والنصوص',
+        title: 'أوزيريس ونص «ثات»',
+        desc: 'على الجانب الأيمن للمدخل يُشاهد الإله أوزيريس جالساً على مقعد وإيزيس في مواجهته، مع ألوان محتفظة برونقها وتلف جزئي في النصوص الهيروغليفية. وأمام أوزيريس سطران يصفانه بأنه: «مقدم أهل الغرب (الموتى) أوزيريس الإله العظيم المبجل في ثات».'
+      }
+    };
+
+    function showSpot(key, ev) {
+      if (ev) ev.stopPropagation();
+      const data = spotsData[key];
+      if (!data) return;
+      document.getElementById('spotTag').textContent = data.tag;
+      document.getElementById('spotTitle').textContent = data.title;
+      document.getElementById('spotDesc').textContent = data.desc;
+      document.querySelectorAll('.hotspot').forEach(el => el.classList.toggle('active', el.dataset.spot === key));
+      document.querySelectorAll('.chip-btn').forEach(c => c.classList.toggle('active', c.dataset.spot === key));
+    }
+
+    function openLightbox() {
+      const content = document.getElementById('lightboxContent');
+      content.classList.add('clean-hotspots');
+      document.getElementById('modalHotspotsBtn').textContent = 'إظهار الأرقام';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function toggleModalHotspots() {
+      const content = document.getElementById('lightboxContent');
+      const hidden = content.classList.toggle('clean-hotspots');
+      document.getElementById('modalHotspotsBtn').textContent = hidden ? 'إظهار الأرقام' : 'إخفاء الأرقام';
+    }
+
+    function closeLightbox() { document.getElementById('lightboxModal').classList.remove('open'); }
+
+    function toggleCleanMode() {
+      const isClean = document.getElementById('sceneBox').classList.toggle('clean-mode');
+      const btn = document.getElementById('toggleBordersBtn');
+      btn.classList.toggle('active', isClean);
+      btn.textContent = isClean ? 'إظهار النقاط' : 'إخفاء النقاط (صورة صافية)';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
