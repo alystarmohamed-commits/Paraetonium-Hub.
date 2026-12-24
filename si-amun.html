@@ -30,16 +30,103 @@
     }
 
     /* شريط التنقل العلوي */
-    .tomb-navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.2rem 6%;
-      background: rgba(11, 19, 37, 0.7);
-      backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(229, 169, 60, 0.4);
-      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
-    }
+ body {
+  padding-top: 2.2rem;
+}
+
+.tomb-navbar {
+  width: min(1120px, 88%);
+  margin: 0 auto 1.25rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 14px;
+  position: relative;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: rgba(8, 12, 22, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(240, 215, 156, 0.52);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  will-change: opacity, transform;
+}
+
+.tomb-navbar.pull-up {
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+
+.tomb-navbar h1 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #f7e4b5;
+  text-shadow: none;
+}
+
+.tomb-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.btn-back {
+  text-decoration: none;
+  color: #0b0f19;
+  background: linear-gradient(180deg, #fce08b 0%, #e5b352 55%, #c98e28 100%);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid #ffe8a3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none;
+}
+
+.btn-ghost-nav {
+  text-decoration: none;
+  color: #f7e4b5;
+  background: rgba(240, 215, 156, 0.12);
+  border: 1px solid rgba(240, 215, 156, 0.5);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 8px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tomb-navbar.pull-up {
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+
+.tomb-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.btn-ghost-nav {
+  text-decoration: none;
+  color: #f7e4b5;
+  background: rgba(240, 215, 156, 0.12);
+  border: 1px solid rgba(240, 215, 156, 0.45);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost-nav:hover {
+  background: rgba(240, 215, 156, 0.24);
+  color: #fff;
+}
 
     .tomb-navbar h1 {
       font-size: 1.35rem;
@@ -1420,17 +1507,73 @@
     font-size: 0.88rem !important;
   }
 }
+.site-footer {
+  width: min(1450px, 94%);
+  margin: 1.4rem auto 2.8rem;
+  padding: 0.56rem 1.15rem;
+  min-height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(8, 12, 22, 0.92), rgba(14, 18, 30, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(240, 215, 156, 0.42);
+  border-top-color: rgba(255, 226, 158, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 14px rgba(240, 215, 156, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #f4e7c6;
+  position: relative;
+  z-index: 2;
+}
+
+.site-footer .footer-accent {
+  color: #ffd98e;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    width: calc(100% - 1.5rem);
+    margin: 1.1rem auto 2.2rem;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+}
+
+.site-footer .footer-accent {
+  color: #ffd98e;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+}
   </style>
 </head>
 <body>
   <div class="page-focus-dimmer" id="pageFocusDimmer"></div>
 
   <!-- شريط التنقل -->
-  <header class="tomb-navbar">
-    <a href="index.html" class="btn-back">← العودة للرئيسية</a>
-    <h1>مقبرة سي آمون (Si-Amun)</h1>
+ <header class="tomb-navbar" id="topNav">
+    <h1><bdi>Paraetonium Hub</bdi> • مقبرة سي آمون (Si-Amun)</h1>
+    <div class="tomb-nav-actions">
+      <a href="index.html#siwa" class="btn-back">← العودة لسيوة</a>
+      <a href="index.html" class="btn-ghost-nav">الرئيسية</a>
+    </div>
   </header>
-
   <!-- جسم الصفحة -->
   <main class="content-container">
     <div class="hero-dual-grid">
@@ -1619,6 +1762,15 @@
         <button type="button" class="vault-selector-btn" onclick="selectVaultChapter(3, this)">4. قوارب الشمس (الساعة الأولى)</button>
       </div>
     </div>
+   <footer class="site-footer" id="siteFooter" dir="rtl">
+    <span class="footer-right">
+      <strong class="footer-accent">المصدر:</strong> د. أحمد فخري، واحات مصر — المجلد الأول: واحة سيوة •
+      <strong class="footer-accent">الصور الميدانية:</strong> تم التقاط الصور في تاريخ 15 يناير 2026
+    </span>
+    <span class="footer-left">
+      توثيق ميداني • <bdi>Paraetonium Hub</bdi> (كلية السياحة والفنادق – جامعة مطروح)
+    </span>
+  </footer>
   </section>
 
   <!-- نافذة الشرح المنبثقة الخاصة بالمعرض والمحراب -->
@@ -2311,6 +2463,10 @@
         drawGoldLaser(id);
       }
     });
+    const topNav = document.getElementById('topNav');
+    window.addEventListener('scroll', () => {
+      if (topNav) topNav.classList.toggle('pull-up', window.scrollY > 45);
+    }, { passive: true });
   </script>
 </body>
 </html>

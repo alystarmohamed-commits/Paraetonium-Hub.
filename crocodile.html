@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقبرة التمساح • Paraetonium Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold-light: #f7e4b5;
+      --gold-bright: #f0d79c;
+      --gold-main: #d4b475;
+      --text-main: #eee6d6;
+      --text-muted: #c9bc9f;
+      --panel-bg: linear-gradient(145deg, rgba(212, 180, 117, 0.14) 0%, rgba(12, 16, 26, 0.68) 52%, rgba(212, 180, 117, 0.08) 100%);
+      --border-gold: rgba(240, 215, 156, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 1.8rem 5% 4rem;
+      background:
+        linear-gradient(180deg, rgba(6, 9, 16, 0.22) 0%, rgba(6, 9, 16, 0.34) 100%),
+        url('Tomb-of-Nefertari.jpeg') center / cover fixed no-repeat;
+    }
+
+    .wrap { max-width: 1140px; margin: 0 auto; }
+
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      padding: 0.75rem 1.25rem; margin-bottom: 1.4rem; border-radius: 14px;
+      background: rgba(8, 12, 22, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold); transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .top-nav strong { color: var(--gold-light); font-size: 0.95rem; }
+    .nav-actions { display: flex; gap: 0.5rem; }
+    .btn-gold {
+      background: linear-gradient(180deg, #fce08b 0%, #e5b352 55%, #c98e28 100%);
+      color: #0b0f19; text-decoration: none; padding: 0.42rem 1.05rem; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 800; border: 1px solid #ffe8a3;
+    }
+    .btn-ghost {
+      background: rgba(240, 215, 156, 0.12); color: var(--gold-light); text-decoration: none;
+      padding: 0.42rem 1rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid rgba(240, 215, 156, 0.45);
+    }
+
+    .header {
+      text-align: center; padding: 1.15rem 1.4rem; border-radius: 18px; margin-bottom: 2rem;
+      background: var(--panel-bg); backdrop-filter: blur(12px); border: 1px solid var(--border-gold);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+    .header h1 {
+      font-size: 1.75rem; font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 0%, #f5dfb0 60%, #c9a156 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+    .stage-grid {
+      display: grid; grid-template-columns: 1.28fr 0.96fr; gap: 2rem; align-items: start; margin-bottom: 2rem;
+    }
+
+    .viewer-card {
+      background: var(--panel-bg); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold); border-radius: 20px; padding: 1rem;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+    }
+    .viewer-stage {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(240, 215, 156, 0.35); background: #070a12; cursor: zoom-in;
+    }
+    .viewer-stage img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .viewer-stage img.contain-fit { object-fit: contain; background: #f6f4ee; padding: 0.35rem; }
+
+    .compare-stage {
+      position: relative; width: 100%; height: 420px; overflow: hidden;
+      background: #f6f4ee; cursor: ew-resize; touch-action: none;
+    }
+    .compare-stage > img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; object-position: left center;
+      padding: 0.35rem; background: #f6f4ee; display: block; pointer-events: none;
+    }
+    .compare-overlay {
+      position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
+      overflow: hidden; background: #070a12; z-index: 2;
+    }
+    .compare-overlay img {
+      position: absolute; top: 0; right: 0; height: 100%;
+      max-width: none; padding: 0; object-fit: cover; background: #070a12;
+    }
+    .compare-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: var(--gold-bright); box-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
+      transform: translateX(-50%); z-index: 3; pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute; top: 50%; left: 50%; width: 32px; height: 32px;
+      border-radius: 50%; background: rgba(8, 12, 22, 0.88);
+      border: 2px solid var(--gold-bright); color: var(--gold-light);
+      display: grid; place-items: center; font-size: 0.78rem; font-weight: 900;
+      transform: translate(-50%, -50%); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      z-index: 4; pointer-events: none;
+    }
+    .compare-slider {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; z-index: 5;
+    }
+
+    .sub-controls {
+      display: none; gap: 0.45rem; flex-wrap: wrap; align-items: center; margin-top: 0.75rem;
+    }
+    .sub-controls.show { display: flex; }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.04); color: #e6dfd1; border: 1px solid rgba(240, 215, 156, 0.3);
+      padding: 0.42rem 0.9rem; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .chip-btn.active { background: rgba(212, 180, 117, 0.22); border-color: var(--gold-bright); color: var(--gold-light); }
+
+    #fieldControls.show { justify-content: space-between; gap: 0.6rem; }
+    .field-pill {
+      display: inline-flex; align-items: center; padding: 0.2rem; border-radius: 10px;
+      background: rgba(8, 12, 22, 0.55); border: 1px solid rgba(240, 215, 156, 0.28);
+    }
+    .field-pill .chip-btn {
+      width: 34px; height: 34px; padding: 0; border-radius: 8px; font-size: 0.82rem; font-weight: 800;
+      display: grid; place-items: center; background: transparent; border-color: transparent;
+    }
+    .field-pill .chip-btn + .chip-btn { margin-inline-start: 0.15rem; }
+    .field-pill .chip-btn.active {
+      background: rgba(212, 180, 117, 0.24); border-color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(240, 215, 156, 0.25);
+    }
+
+    .field-left-label {
+      font-size: 0.78rem; font-weight: 700; color: var(--gold-light);
+      background: rgba(8, 12, 22, 0.55); border: 1px solid rgba(240, 215, 156, 0.35);
+      padding: 0.34rem 0.75rem; border-radius: 7px;
+    }
+
+    .viewer-bar {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 6;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; pointer-events: none;
+    }
+    .viewer-tag,
+    .viewer-btn {
+      background: rgba(8, 12, 22, 0.38); backdrop-filter: blur(4px);
+      color: rgba(247, 228, 181, 0.96); border: 1px solid rgba(240, 215, 156, 0.38);
+      border-radius: 6px; padding: 0.18rem 0.55rem; font-size: 0.68rem; font-weight: 600;
+      line-height: 1.3; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 8px rgba(240, 215, 156, 0.2);
+    }
+    .viewer-btn { pointer-events: auto; cursor: pointer; }
+
+    .thumbs-row {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-top: 0.8rem;
+    }
+    .thumb-btn {
+      position: relative; border: 1px solid rgba(240, 215, 156, 0.28); border-radius: 10px;
+      overflow: hidden; padding: 0; background: #080c16; cursor: pointer; aspect-ratio: 4 / 3;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.75; }
+    .thumb-btn.active { border-color: var(--gold-bright); transform: translateY(-2px); }
+    .thumb-btn.active img { opacity: 1; }
+    .thumb-num {
+      position: absolute; bottom: 3px; right: 4px; font-size: 0.68rem; font-weight: 800;
+      color: #fff; background: rgba(0, 0, 0, 0.68); padding: 0 0.35rem; border-radius: 4px;
+    }
+
+    .info-panel {
+      background: var(--panel-bg); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold); border-radius: 20px; padding: 1.55rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); min-height: 300px;
+    }
+    .info-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--gold-bright);
+      background: rgba(212, 180, 117, 0.14); border: 1px solid rgba(240, 215, 156, 0.38);
+      padding: 0.22rem 0.75rem; border-radius: 6px; margin-bottom: 0.75rem;
+    }
+    .info-panel h2 { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 0.65rem; }
+    .info-panel p {
+      font-size: 0.92rem; line-height: 1.9; color: var(--text-main);
+      text-align: justify; white-space: pre-line;
+    }
+
+    .book-card {
+      background: var(--panel-bg); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold); border-radius: 20px; padding: 1.55rem 1.8rem;
+    }
+    .book-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;
+      border-bottom: 1px solid rgba(240, 215, 156, 0.34); padding-bottom: 0.8rem; margin-bottom: 1.1rem;
+    }
+    .book-header h3 { font-size: 1.12rem; font-weight: 800; color: var(--gold-light); }
+    .book-header span { font-size: 0.8rem; color: var(--text-muted); }
+    .book-steps { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .book-steps li {
+      padding: 0.72rem 1rem; border-right: 3px solid var(--gold-bright);
+      background: rgba(8, 12, 22, 0.44); border-radius: 10px; font-size: 0.89rem; line-height: 1.85;
+    }
+    .book-steps strong { color: var(--gold-bright); }
+
+   .site-footer {
+  margin-top: 1.25rem;
+  padding: 0.58rem 1.15rem;
+  min-height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(8, 12, 22, 0.92), rgba(14, 18, 30, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(240, 215, 156, 0.42);
+  border-top-color: rgba(255, 226, 158, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 14px rgba(240, 215, 156, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #f4e7c6;
+}
+
+.site-footer strong,
+.site-footer .footer-accent {
+  color: #ffd98e;
+  font-weight: 800;
+}
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(4, 6, 12, 0.95); display: none;
+      align-items: center; justify-content: center; padding: 1.2rem; z-index: 1000;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 14px; border: 1px solid var(--gold-main); }
+
+    @media (max-width: 900px) {
+      body { padding: 0.85rem 0.75rem 2.5rem; background-attachment: scroll; }
+      .top-nav { padding: 0.6rem 0.9rem; margin-bottom: 1rem; }
+      .top-nav strong { font-size: 0.88rem; }
+      .nav-actions { width: 100%; justify-content: space-between; }
+      .btn-gold, .btn-ghost { flex: 1; text-align: center; padding: 0.45rem 0.6rem; }
+
+      .header { padding: 0.9rem 1rem; margin-bottom: 1.2rem; }
+      .header h1 { font-size: 1.25rem; }
+      .header p { font-size: 0.8rem; }
+
+      .stage-grid { grid-template-columns: 1fr; gap: 1.15rem; margin-bottom: 1.25rem; }
+      .viewer-card { padding: 0.75rem; border-radius: 16px; }
+      .viewer-stage img, .compare-stage { height: 280px; }
+
+      .sub-controls { gap: 0.4rem; }
+      .chip-btn { flex: 1; text-align: center; padding: 0.48rem 0.5rem; font-size: 0.78rem; }
+      #fieldControls.show { flex-direction: column; align-items: stretch; }
+      .field-pill { justify-content: center; width: 100%; }
+      .field-pill .chip-btn { flex: 1; height: 38px; }
+      .field-left-label { text-align: center; font-size: 0.76rem; }
+
+      .thumbs-row { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+      .info-panel { padding: 1.15rem; min-height: auto; border-radius: 16px; }
+      .info-panel h2 { font-size: 1.1rem; }
+      .info-panel p { font-size: 0.88rem; line-height: 1.8; }
+
+      .book-card { padding: 1.15rem; border-radius: 16px; }
+      .book-steps li { font-size: 0.84rem; padding: 0.65rem 0.85rem; }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+        font-size: 0.74rem;
+        padding: 0.65rem 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" id="topNav">
+      <strong><bdi>Paraetonium Hub</bdi> • مقبرة التمساح</strong>
+      <div class="nav-actions">
+        <a href="index.html#siwa" class="btn-gold">← العودة لسيوة</a>
+        <a href="index.html" class="btn-ghost">الرئيسية</a>
+      </div>
+    </nav>
+
+    <header class="header">
+      <h1>مقبرة التمساح • جبل الموتى (سيوة)</h1>
+      <p>الركن الشمالي من منحدر التل • أواخر العصر البطلمي أو أوائل العصر الروماني</p>
+    </header>
+
+    <section class="stage-grid">
+      <div class="viewer-card">
+        <div class="viewer-stage" id="viewerStage" onclick="openBox()">
+          <img id="mainImg" src="croc-1.jpeg" alt="صاحب المقبرة والتمساح" />
+
+          <div class="compare-stage" id="compareStage" style="display:none;" onclick="event.stopPropagation()">
+            <img id="comparePlanImg" src="vine-plan.jpeg" alt="تخطيط المشهد" />
+            <div class="compare-overlay" id="compareOverlay">
+              <img id="compareDamageImg" src="vine-damage.jpeg" alt="المشهد الحالي" />
+            </div>
+            <div class="compare-divider" id="compareDivider"></div>
+            <div class="compare-handle" id="compareHandle">↔</div>
+            <input type="range" min="0" max="100" value="50" class="compare-slider" id="compareRange" aria-label="نسبة المقارنة" />
+          </div>
+
+          <div class="viewer-bar">
+            <span class="viewer-tag" id="mainTag">01 • صاحب المقبرة والتمساح</span>
+            <button type="button" class="viewer-btn" id="zoomBtn" onclick="event.stopPropagation(); openBox();">🔍 تكبير</button>
+          </div>
+        </div>
+
+        <div class="sub-controls" id="vineControls">
+          <button type="button" class="chip-btn active" onclick="setCompareMode('slider', this, 'vineControls')">مقارنة</button>
+          <button type="button" class="chip-btn" onclick="setCompareMode('plan', this, 'vineControls')">التخطيط</button>
+          <button type="button" class="chip-btn" onclick="setCompareMode('current', this, 'vineControls')">الحالي (97% تلف)</button>
+        </div>
+
+        <div class="sub-controls" id="thothControls">
+          <button type="button" class="chip-btn active" onclick="setThothView('current', this)">الحالي (الميداني)</button>
+          <button type="button" class="chip-btn" onclick="setThothView('plan', this)">تخطيط لشكل تحوت</button>
+          <button type="button" class="chip-btn" onclick="setThothView('compare', this)">مقارنة بصرية</button>
+        </div>
+
+        <div class="sub-controls" id="fieldControls">
+          <div class="field-pill" role="group" aria-label="صور التوثيق الميداني">
+            <button type="button" class="chip-btn active" onclick="setFieldPhoto(0, this)">1</button>
+            <button type="button" class="chip-btn" onclick="setFieldPhoto(1, this)">2</button>
+            <button type="button" class="chip-btn" onclick="setFieldPhoto(2, this)">3</button>
+            <button type="button" class="chip-btn" onclick="setFieldPhoto(3, this)">4</button>
+          </div>
+          <span class="field-left-label">توثيق حديث • بعثة علمية</span>
+        </div>
+
+        <div class="thumbs-row">
+          <button type="button" class="thumb-btn active" data-idx="0" onclick="selectScene(0)">
+            <img src="croc-1.jpeg" alt="صاحب المقبرة والتمساح" />
+            <span class="thumb-num">1</span>
+          </button>
+          <button type="button" class="thumb-btn" data-idx="1" onclick="selectScene(1)">
+            <img src="vine-plan.jpeg" alt="شجرة العنب" />
+            <span class="thumb-num">2</span>
+          </button>
+          <button type="button" class="thumb-btn" data-idx="2" onclick="selectScene(2)">
+            <img src="croc-2.jpeg" alt="حتحور" />
+            <span class="thumb-num">3</span>
+          </button>
+          <button type="button" class="thumb-btn" data-idx="3" onclick="selectScene(3)">
+            <img src="croc-3.jpeg" alt="القرابين والمشاهد" />
+            <span class="thumb-num">4</span>
+          </button>
+          <button type="button" class="thumb-btn" data-idx="4" onclick="selectScene(4)">
+            <img src="croc-4.jpeg" alt="أوزيريس وتحوت" />
+            <span class="thumb-num">5</span>
+          </button>
+          <button type="button" class="thumb-btn" data-idx="5" onclick="selectScene(5)">
+            <img src="croc-5.jpeg" alt="مدخل حجرة الدفن" />
+            <span class="thumb-num">6</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="info-panel">
+        <span class="info-badge" id="panelBadge">01 • الجدار الرئيسي</span>
+        <h2 id="panelTitle">صاحب المقبرة والتمساح</h2>
+        <p id="panelDesc">وفي وسط الجدار توجد مشكاة صُوّر على يمينها صاحب المقبرة جالساً على الكرسي وخلفه يقف آمون برأس كبش قابضاً على سكين في كل يد، وقد لُوّن جسم الإله باللون الأزرق بينما لُوّن جسم صاحب المقبرة باللون الأحمر الفاتح.
+وأسفل هذا المنظر نجد حصيراً مزخرفاً بعناصر على هيئة أهرامات مدرجة ملونة باللونين الأزرق والأحمر ويحدها خطان باللون الأصفر.
+وأسفل هذا يظهر تمساح مرسوم باللون الأصفر، أما الخطوط المتقاطعة التي تمثل حراشيفه فهي باللون الأحمر (شكل 64).</p>
+      </aside>
+    </section>
+
+    <section class="book-card">
+      <div class="book-header">
+        <h3>شرح الكتاب — واحات مصر (المجلد الأول: واحة سيوة)</h3>
+        <span>د. أحمد فخري • ص 210–212</span>
+      </div>
+      <ol class="book-steps">
+        <li><strong>التخطيط والاتجاه:</strong> تقع في الركن الشمالي من منحدر التل وفتحتها نحو الشرق، وتضم 3 حجرات مكسوة بالجص؛ الأولى فقط مزخرفة وأرضيتها منخفضة 4 درجات عن المدخل، بينما الحجرتان الأخريان بلا نقوش.</li>
+        <li><strong>الكشف والاستخدام اللاحق:</strong> عُثر عليها في أكتوبر 1940 واكتمل كشف الحجرة المنقوشة في يناير 1941، وكانت عائلة محلية قد نظفت حجرة الدفن والجانبية فقط بعد وصولها عبر كسر من مقبرة مجاورة.</li>
+        <li><strong>أبناء حورس والمدخل:</strong> على جانبي المدخل ظهرت 3 أجسام بلا رؤوس لآلهة بسكاكين (أصلها 4 يمثلون أبناء حورس)، وعلى الجانب الأيمن للمدخل المؤدي لحجرة الدفن رسم تالف لصاحب المقبرة وآخر لشخص ذي لحية وشعر مجعد كثيف.</li>
+        <li><strong>الجدار الجنوبي وتحوت:</strong> تعرض الجدار الجنوبي لدمار شديد ولم يبقَ منه سوى جزء صغير يظهر فيه أوزيريس ومائدة قرابين وأمامها تحوت برأس أبو منجل يكتب على لوحة.</li>
+        <li><strong>التاريخ والتسمية:</strong> يُرجّح تأريخها لأواخر العصر البطلمي أو أوائل العصر الروماني (بمقارنة موائد القرابين مع مقبرة سي - آمون)، وسُميت بمقبرة التمساح لضياع اسم صاحبها وارتباطها بعبادة «سبك» وعلاقات سيوة التاريخية بالفيوم.</li>
+      </ol>
+    </section>
+
+    <footer class="site-footer" id="siteFooter" dir="rtl">
+  <span class="footer-right">
+    <strong class="footer-accent">المصدر:</strong> د. أحمد فخري، واحات مصر — المجلد الأول: واحة سيوة •
+    <strong class="footer-accent">الصور الميدانية:</strong> 15 يناير 2026
+  </span>
+  <span class="footer-left">توثيق ميداني • <bdi>Paraetonium Hub</bdi> (كلية السياحة والفنادق – جامعة مطروح)</span>
+</footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeBox()">
+    <img id="lightboxImg" src="" alt="معاينة مكبرة" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    const fieldMeta = [
+      {
+        label: 'مدخل حجرة الدفن',
+        tagLabel: 'مدخل حجرة الدفن',
+        badge: '06 • بعثة علمية',
+        desc: 'المدخل/الفتحة الوحيدة الظاهرة في المقبرة ضمن التوثيق الميداني الحديث (1 / 4)، بدون نصوص أو شواهد مصورة تؤكد دلالة "حقوق الدفن" بشكل مباشر.'
+      },
+      {
+        label: 'غير موثّق نصياً',
+        tagLabel: 'غير موثّق نصياً',
+        badge: '06 • توثيق ميداني',
+        desc: 'صورة ميدانية حديثة ؛ تعرض بقايا أو مشاهد لا يتوفر لها شرح نصي واضح في المرجع أو صور أقدم للمقارنة.'
+      },
+      {
+        label: 'غير موثّق نصياً',
+        tagLabel: 'غير موثّق نصياً',
+        badge: '06 • توثيق ميداني',
+        desc: 'صورة ميدانية حديثة ؛ تعرض بقايا أو مشاهد لا يتوفر لها شرح نصي واضح في المرجع أو صور أقدم للمقارنة.'
+      },
+      {
+        label: 'غير موثّق نصياً',
+        tagLabel: 'غير موثّق نصياً',
+        badge: '06 • توثيق ميداني',
+        desc: 'صورة ميدانية حديثة ؛ تعرض بقايا أو مشاهد لا يتوفر لها شرح نصي واضح في المرجع أو صور أقدم للمقارنة.'
+      }
+    ];
+
+    const scenes = [
+      {
+        src: 'croc-1.jpeg',
+        tag: '01 • صاحب المقبرة والتمساح',
+        badge: '01 • الجدار الرئيسي',
+        title: 'صاحب المقبرة والتمساح',
+        desc: 'وفي وسط الجدار توجد مشكاة صُوّر على يمينها صاحب المقبرة جالساً على الكرسي وخلفه يقف آمون برأس كبش قابضاً على سكين في كل يد، وقد لُوّن جسم الإله باللون الأزرق بينما لُوّن جسم صاحب المقبرة باللون الأحمر الفاتح.\nوأسفل هذا المنظر نجد حصيراً مزخرفاً بعناصر على هيئة أهرامات مدرجة ملونة باللونين الأزرق والأحمر ويحدها خطان باللون الأصفر.\nوأسفل هذا يظهر تمساح مرسوم باللون الأصفر، أما الخطوط المتقاطعة التي تمثل حراشيفه فهي باللون الأحمر (شكل 64).'
+      },
+      {
+        type: 'compare',
+        planSrc: 'vine-plan.jpeg',
+        damageSrc: 'vine-damage.jpeg',
+        tag: '02 • شجرة العنب (مقارنة تلف ~97%)',
+        badge: '02 • مقارنة الحالة',
+        title: 'تخطيط شجرة العنب • مقارنة الحالة',
+        desc: 'يصف المرجع تحت المشكاة منظراً لشجرة عنب وعلى جانبيها ثعلبان يأكلان من عناقيد العنب.\nوتُظهر المقارنة الحديثة فقداً يقارب 97% من التفاصيل الأصلية.'
+      },
+      {
+        src: 'croc-2.jpeg',
+        tag: '03 • ركن الجدار الشمالي',
+        badge: '03 • حتحور',
+        title: 'المعبودة حتحور جالسة',
+        desc: 'في ركن الجدار الشمالي صُوّرت المعبودة حتحور جالسة ممسكة بثلاثة جذور نباتات في يدها اليمنى بينما تصب الماء من إناء في يدها اليسرى مع تدلي إناء آخر من رسغها.'
+      },
+      {
+        src: 'croc-3.jpeg',
+        tag: '04 • يسار المشكاة',
+        badge: '04 • صفان من المناظر',
+        title: 'مشاهد أوزيريس وإيزيس والمعبودة المجنّحة',
+        desc: 'أولاً — مشهد أوزيريس والمدخل: إلى يسار المشكاة، في السجل العلوي، يظهر صاحب المقبرة متعبداً للإله أوزيريس معتلياً عرشه وخلفه إيزيس واقفة. وعلى الجانب الأيمن من المدخل المؤدي إلى حجرة الدفن يوجد رسم لصاحب المقبرة أصابه تلف شديد، ورسم آخر لشخص ذي لحية وشعر مجعد كثيف.\n\nثانياً — المشهد السفلي: في نفس التكوين من الأسفل تُصوَّر إلهتان تحميان بأجنحتهما إله الشمس الجالس فوق زهرة.\n(ملاحظة: تظهر في الجزء المتبقي معبودة مجنّحة واحدة فقط، بينما فُقدت الثانية ولم يتبقَّ لها أثر واضح).'
+      },
+      {
+        type: 'thoth',
+        src: 'croc-4.jpeg',
+        planSrc: 'thoth-ref.jpeg',
+        tag: '05 • الجدار الجنوبي',
+        badge: '05 • أوزيريس وتحوت',
+        title: 'منظر تحوت في حضرة أوزيريس',
+        desc: 'على الجدار الجنوبي، توجد آثار أشكال من منظر للإله تحوت في حضرة أوزيريس، بينما أُغلق مدخل حجرة الدفن منذ القدم وتهدم معظمه نتيجة السرقة؛ ولم يتبقَّ من الجدار سوى جزء صغير يظهر فيه أوزيريس جالساً داخل هيكله وأمامه مائدة قرابين، ويقابله على الجانب الآخر تحوت برأس أبي منجل وجسم إنسان يكتب على لوحة (جسمه أصفر وإزاره مزخرف بالأحمر والأزرق بحسب المصدر).\n\n— حالة الحفظ: الصورة تُظهر بقايا الهيئة في المقصورة يساراً، ومائدة القرابين والأواني في الوسط، والشخصية المتجهة نحوها يميناً مع أثر شخصية خلفها وتلف واسع في الملاط؛ كما يغلب الطابع الداكن على الهيئة اليمنى دون وضوح الألوان المذكورة في المرجع.\n\n— مرجع خطي من كتاب «واحات مصر — المجلد الأول: واحة سيوة» (د. أحمد فخري) يوضح هيئة تحوت الكاتب (للمقارنة فقط؛ لا يمثل تطابقاً حرفياً لحالة الحفظ الحالية).'
+      },
+      {
+        type: 'field',
+        photos: ['croc-5.jpeg', 'croc-6.jpeg', 'croc-7.jpeg', 'croc-8.jpeg'],
+        tag: '06 • مدخل حجرة الدفن )',
+        badge: '06 • بعثة علمية',
+        title: 'مدخل حجرة الدفن',
+        desc: 'المدخل/الفتحة الوحيدة الظاهرة في المقبرة ضمن التوثيق الميداني الحديث ، بدون نصوص أو شواهد مصورة تؤكد دلالة "حقوق الدفن" بشكل مباشر.'
+      }
+    ];
+
+    const mainImg = document.getElementById('mainImg');
+    const compareStage = document.getElementById('compareStage');
+    const compareRange = document.getElementById('compareRange');
+    const compareOverlay = document.getElementById('compareOverlay');
+    const compareDivider = document.getElementById('compareDivider');
+    const compareHandle = document.getElementById('compareHandle');
+    const vineControls = document.getElementById('vineControls');
+    const thothControls = document.getElementById('thothControls');
+    const fieldControls = document.getElementById('fieldControls');
+    const zoomBtn = document.getElementById('zoomBtn');
+    const mainTag = document.getElementById('mainTag');
+
+    function updateComparePos(val) {
+      compareRange.value = val;
+      const rightWidth = 100 - val;
+      compareOverlay.style.width = rightWidth + '%';
+      compareDivider.style.left = val + '%';
+      compareHandle.style.left = val + '%';
+      const overlayImg = compareOverlay.querySelector('img');
+      if (overlayImg && compareStage.clientWidth > 0) {
+        overlayImg.style.width = compareStage.clientWidth + 'px';
+      }
+    }
+
+    function hideAllControls() {
+      vineControls.classList.remove('show');
+      thothControls.classList.remove('show');
+      fieldControls.classList.remove('show');
+      mainImg.classList.remove('contain-fit');
+    }
+
+    function selectScene(idx) {
+      const s = scenes[idx];
+      if (!s) return;
+
+      hideAllControls();
+
+      if (s.type === 'compare') {
+        mainImg.style.display = 'none';
+        compareStage.style.display = 'block';
+        vineControls.classList.add('show');
+        zoomBtn.style.display = 'none';
+        document.getElementById('comparePlanImg').src = s.planSrc;
+        document.getElementById('compareDamageImg').src = s.damageSrc;
+        setCompareMode('slider', vineControls.querySelector('.chip-btn'), 'vineControls');
+      } else if (s.type === 'thoth') {
+        thothControls.classList.add('show');
+        setThothView('current', thothControls.querySelector('.chip-btn'));
+      } else if (s.type === 'field') {
+        compareStage.style.display = 'none';
+        mainImg.style.display = 'block';
+        zoomBtn.style.display = 'inline-block';
+        fieldControls.classList.add('show');
+        setFieldPhoto(0, fieldControls.querySelector('.chip-btn'));
+      } else {
+        compareStage.style.display = 'none';
+        mainImg.style.display = 'block';
+        zoomBtn.style.display = 'inline-block';
+        mainImg.src = s.src;
+      }
+
+      mainTag.textContent = s.tag;
+      document.getElementById('panelBadge').textContent = s.badge;
+      document.getElementById('panelTitle').textContent = s.title;
+      document.getElementById('panelDesc').textContent = s.desc;
+      document.querySelectorAll('.thumb-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    function setThothView(mode, btn) {
+      const s = scenes[4];
+      thothControls.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (mode === 'compare') {
+        mainImg.style.display = 'none';
+        compareStage.style.display = 'block';
+        zoomBtn.style.display = 'none';
+        document.getElementById('comparePlanImg').src = s.planSrc;
+        document.getElementById('compareDamageImg').src = s.src;
+        requestAnimationFrame(() => updateComparePos(55));
+        mainTag.textContent = '05 • مقارنة بصرية (تخطيط لشكل تحوت × الحالي)';
+      } else if (mode === 'plan') {
+        compareStage.style.display = 'none';
+        mainImg.style.display = 'block';
+        mainImg.classList.add('contain-fit');
+        zoomBtn.style.display = 'inline-block';
+        mainImg.src = s.planSrc;
+        mainTag.textContent = '05 • تخطيط لشكل تحوت (مرجع خطي)';
+      } else {
+        compareStage.style.display = 'none';
+        mainImg.style.display = 'block';
+        mainImg.classList.remove('contain-fit');
+        zoomBtn.style.display = 'inline-block';
+        mainImg.src = s.src;
+        mainTag.textContent = s.tag;
+      }
+    }
+
+    function setFieldPhoto(photoIdx, btn) {
+      const s = scenes[5];
+      const meta = fieldMeta[photoIdx] || fieldMeta[1];
+      fieldControls.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      mainImg.src = s.photos[photoIdx];
+      mainTag.textContent = `06 • ${meta.tagLabel} (${photoIdx + 1} / ${s.photos.length})`;
+      document.getElementById('panelBadge').textContent = meta.badge;
+      document.getElementById('panelTitle').textContent = meta.label;
+      document.getElementById('panelDesc').textContent = meta.desc;
+    }
+
+    compareRange.addEventListener('input', () => updateComparePos(Number(compareRange.value)));
+    window.addEventListener('resize', () => {
+      if (compareStage.style.display !== 'none') {
+        compareOverlay.querySelector('img').style.width = compareStage.clientWidth + 'px';
+      }
+    });
+
+    function setCompareMode(mode, btn, containerId) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (mode === 'plan') requestAnimationFrame(() => updateComparePos(100));
+      else if (mode === 'current') requestAnimationFrame(() => updateComparePos(0));
+      else requestAnimationFrame(() => updateComparePos(50));
+    }
+
+    const topNav = document.getElementById('topNav');
+    window.addEventListener('scroll', () => {
+      const hide = window.scrollY > 45;
+      topNav.style.opacity = hide ? '0' : '1';
+      topNav.style.transform = hide ? 'translateY(-14px)' : 'translateY(0)';
+      topNav.style.pointerEvents = hide ? 'none' : 'auto';
+    }, { passive: true });
+
+    function openBox() {
+      if (compareStage.style.display !== 'none') return;
+      document.getElementById('lightboxImg').src = mainImg.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeBox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); });
+  </script>
+</body>
+</html>

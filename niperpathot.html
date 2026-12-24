@@ -44,19 +44,34 @@
       z-index: 1;
     }
 
-    /* شريط علوي شفاف */
+    /* شريط علوي عائم بترانزيشن سحب لفوق */
     .showroom-nav {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: min(1180px, 92%);
       z-index: 50;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.95rem 6%;
-      background: rgba(4, 7, 15, 0.35);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 214, 102, 0.22);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(8, 12, 22, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      will-change: opacity, transform;
+    }
+
+    .showroom-nav.pull-up {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-14px);
+      pointer-events: none;
     }
 
     .nav-title-group {
@@ -114,7 +129,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 4% 3rem;
+      padding: 5.5rem 4% 3rem;
       background: transparent;
       overflow: hidden;
     }
@@ -243,7 +258,7 @@
       z-index: 2;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 2.5rem 4% 4.5rem;
+      padding: 2.5rem 4% 3.5rem;
       display: flex;
       flex-direction: column;
       gap: 2.2rem;
@@ -473,7 +488,41 @@
       text-align: justify;
     }
 
+    /* البار السفلي الموحّد (نص صافي بدون صور) */
+    .hub-footer-bar {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.58rem 1.15rem;
+  min-height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(8, 12, 22, 0.92), rgba(14, 18, 30, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(240, 215, 156, 0.42);
+  border-top-color: rgba(255, 226, 158, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 14px rgba(240, 215, 156, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #f4e7c6;
+}
+.hub-footer-bar strong,
+.hub-footer-bar .footer-accent {
+  color: #ffd98e;
+  font-weight: 800;
+} 
+
     @media (max-width: 900px) {
+      .showroom-nav {
+        top: 8px;
+        width: calc(100% - 1.2rem);
+        padding: 0.55rem 0.85rem;
+      }
       .identity-card {
         grid-template-columns: 1fr;
       }
@@ -483,12 +532,14 @@
       .showcase-viewport {
         height: 360px;
       }
+      .hub-footer-bar {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
     }
 
     @media (max-width: 600px) {
-      .showroom-nav {
-        padding: 0.8rem 4%;
-      }
       .nav-title {
         font-size: 0.96rem;
       }
@@ -509,12 +560,15 @@
 <body>
   <canvas id="dustCanvas"></canvas>
 
-  <header class="showroom-nav">
+  <header class="showroom-nav" id="showroomNav">
     <div class="nav-title-group">
       <span class="nav-live-dot"></span>
-      <span class="nav-title">Paraetonium Hub • صالة العرض ثلاثية الأبعاد</span>
+      <span class="nav-title"><bdi>Paraetonium Hub</bdi> • صالة العرض ثلاثية الأبعاد</span>
     </div>
-    <a href="index.html" class="btn-home">← العودة للرئيسية</a>
+    <div class="nav-actions" style="display:flex; gap:0.5rem; align-items:center;">
+      <a href="index.html#siwa" class="btn-home">← العودة لسيوة</a>
+      <a href="index.html" class="btn-ghost" style="text-decoration:none; color:var(--gold-light); font-weight:700; font-size:0.86rem; padding:0.45rem 1.05rem; border-radius:10px; background:rgba(255,214,102,0.12); border:1px solid rgba(255,214,102,0.45);">الرئيسية</a>
+    </div>
   </header>
 
   <section class="showroom-hero">
@@ -528,7 +582,6 @@
       <div class="showcase-viewport">
         <div class="showcase-inner">
           <span class="viewport-badge">360° Interactive Model</span>
-          <!-- استبدل الرابط هنا برابط نموذج Matterport الخاص بمقبرة نبر با تحوت -->
           <iframe
             src="https://my.matterport.com/show/?m=RG62ebstYxo&play=1"
             allowfullscreen
@@ -617,9 +670,24 @@
         </p>
       </article>
     </section>
+
+    <footer class="hub-footer-bar" id="siteFooter" dir="rtl">
+  <span class="footer-right">
+    <strong class="footer-accent">المصدر:</strong> د. أحمد فخري، واحات مصر — المجلد الأول: واحة سيوة •
+    <strong class="footer-accent">التوثيق الميداني:</strong> تم التوثيق في تاريخ 15 يناير 2026
+  </span>
+  <span class="footer-left">
+    <bdi>Paraetonium Hub</bdi> (كلية السياحة والفنادق – جامعة مطروح)
+  </span>
+</footer>
   </main>
 
   <script>
+    const showroomNav = document.getElementById('showroomNav');
+    window.addEventListener('scroll', () => {
+      showroomNav.classList.toggle('pull-up', window.scrollY > 45);
+    }, { passive: true });
+
     function toggleZoneCard(card) {
       const isExpanded = card.classList.contains('expanded');
       document.querySelectorAll('.zone-card.expanded').forEach(item => {
